@@ -45,7 +45,7 @@ On the Resilience and Popup popups, an optional **+N / −N time points** button
 
 ### Sound
 
-- **Music** plays an original time-themed board-game loop (tick-tock clock, marimba, plucked bass, a clock bell and a celesta motif) (`assets/audio/clockwise-ambient.mp3`). Browsers block autoplay,
+- **Music** plays an original ambient loop (`assets/audio/clockwise-ambient.mp3`). Browsers block autoplay,
   so the music starts on your first interaction (for example, the first spin). Use the Music button to play or pause it,
   and the slider next to it to set the volume.
 - **Spin effects change every spin.** Each spin picks one of five styles (Time Warp, Shatter Storm, Overcharge,
