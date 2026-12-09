@@ -102,13 +102,15 @@ button{cursor:pointer}
 .eras{display:flex;justify-content:center;align-items:center;gap:clamp(14px,4vw,58px);margin:14px 0 4px;
   font:500 clamp(11px,1.15vw,15px)/1 var(--serif);letter-spacing:.55em;text-transform:uppercase}
 .eras span{text-indent:.55em}
+.eras{transition:opacity .4s}
+body.spinning .eras{opacity:.1}
 .eras .past{color:#c3c6cc}.eras .present{color:var(--amber);text-shadow:0 0 14px rgba(255,140,40,.7)}.eras .future{color:var(--cyan);text-shadow:0 0 14px rgba(41,201,255,.7)}
 .eras .arr{color:#8c8f96;letter-spacing:0;font-family:var(--sans);font-weight:300}
 
 .stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}
-.clock-wrap{position:relative;width:var(--clock);aspect-ratio:1;margin:6px auto 0;isolation:isolate}
+.clock-wrap{--mc:255,160,60;position:relative;width:var(--clock);aspect-ratio:1;margin:6px auto 0;isolation:isolate}
 .clock-wrap::before{content:"";position:absolute;inset:-38%;z-index:-1;pointer-events:none;
-  background:repeating-conic-gradient(from 0deg,rgba(255,150,50,0) 0deg 5deg,rgba(255,160,60,.16) 7deg,rgba(255,150,50,0) 10deg 18deg);
+  background:repeating-conic-gradient(from 0deg,rgba(var(--mc),0) 0deg 5deg,rgba(var(--mc),.16) 7deg,rgba(var(--mc),0) 10deg 18deg);
   -webkit-mask:radial-gradient(circle,#000 22%,transparent 62%);mask:radial-gradient(circle,#000 22%,transparent 62%);
   animation:rays 90s linear infinite}
 .clock-wrap::after{content:"";position:absolute;inset:-12%;z-index:-2;pointer-events:none;border-radius:50%;filter:blur(30px);
@@ -117,13 +119,31 @@ button{cursor:pointer}
 @keyframes rays{to{transform:rotate(360deg)}}
 #clock{width:100%;height:100%;display:block;overflow:visible}
 #clock .sector{transition:fill .15s}
-#clock .sector.hot{fill:rgba(255,190,110,.20)!important}
+#clock .sector.hot{fill:rgba(var(--mc),.34)!important}
+#spinfx{position:absolute;left:-30%;top:-30%;width:160%;height:160%;pointer-events:none;z-index:1}
+.clock-wrap.is-spinning{animation:cwPulse .38s ease-in-out infinite alternate}
+.clock-wrap.is-spinning::before{animation-duration:6s;opacity:1.0;
+  background:repeating-conic-gradient(from 0deg,rgba(var(--mc),0) 0deg 4deg,rgba(var(--mc),.32) 6deg,rgba(var(--mc),0) 9deg 15deg)}
+.clock-wrap.is-spinning::after{background:radial-gradient(circle at 50% 50%,rgba(var(--mc),.6),transparent 58%),
+  radial-gradient(circle at 88% 50%,rgba(30,170,255,.35),transparent 45%),radial-gradient(circle at 10% 50%,rgba(170,175,185,.18),transparent 45%)}
+@keyframes cwPulse{from{transform:scale(1)}to{transform:scale(1.022)}}
+.clock-wrap.impact{animation:impact .55s cubic-bezier(.3,1.5,.5,1)}
+@keyframes impact{0%{transform:scale(1.07)}20%{transform:translate(-9px,4px) scale(1.04)}40%{transform:translate(8px,-5px) scale(1.02)}60%{transform:translate(-5px,3px)}80%{transform:translate(3px,-2px)}100%{transform:none}}
+.spin-banner{position:absolute;left:50%;top:-7%;transform:translateX(-50%);white-space:nowrap;z-index:3;pointer-events:none;opacity:0;
+  font:700 max(13px,calc(var(--clock)*.042))/1 var(--serif);letter-spacing:.45em;text-indent:.45em;text-transform:uppercase;color:rgb(var(--mc));
+  text-shadow:0 0 10px rgba(var(--mc),1),0 0 28px rgba(var(--mc),.85),0 0 60px rgba(var(--mc),.6)}
+.spin-banner.show{animation:banner 2s ease-out forwards}
+@keyframes banner{0%{opacity:0;transform:translateX(-50%) scale(2.2);filter:blur(8px)}16%{opacity:1;transform:translateX(-50%) scale(1);filter:blur(0)}
+  22%{transform:translateX(-50%) scale(1.08)}30%{transform:translateX(-50%) scale(1)}78%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-14px)}}
+#flash{position:fixed;inset:0;z-index:15;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 42%,rgba(var(--fc,255,160,60),.55),rgba(var(--fc,255,160,60),.12) 40%,transparent 70%)}
+#flash.go{animation:flash .8s ease-out}
+@keyframes flash{0%{opacity:1}100%{opacity:0}}
 #clock .sector.won{animation:won 0.6s ease-in-out 4}
 @keyframes won{50%{fill:rgba(255,210,140,.42)}}
 #clock .drift{animation:shardOut 7s ease-in-out infinite alternate}
 #clock .drift.d2{animation-duration:9s}#clock .drift.d3{animation-duration:5.5s}
 @keyframes shardOut{to{transform:translate(var(--tx),var(--ty)) rotate(var(--tr))}}
-.hub{position:absolute;left:50%;top:50%;width:26%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:0;padding:0;
+.hub{position:absolute;z-index:2;left:50%;top:50%;width:26%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:0;padding:0;
   background:radial-gradient(circle at 50% 45%,#3a1a05 0%,#140803 55%,#070302 100%);color:#ffe2b4;
   font:700 calc(var(--clock)*.074)/1 var(--serif);letter-spacing:.06em;
   text-shadow:0 0 10px #ff9b2f,0 0 28px #ff7a00;
@@ -134,7 +154,7 @@ button{cursor:pointer}
 .hub:disabled{cursor:progress}
 .hub .breathe{position:absolute;inset:-8%;border-radius:50%;border:1px solid rgba(255,170,80,.5);animation:breathe 2.6s ease-out infinite}
 @keyframes breathe{from{transform:scale(.9);opacity:.9}to{transform:scale(1.35);opacity:0}}
-.walker{position:absolute;left:50%;bottom:-11%;width:5.4%;transform:translateX(-50%);pointer-events:none}
+.walker{position:absolute;z-index:2;left:50%;bottom:-11%;width:5.4%;transform:translateX(-50%);pointer-events:none}
 .walker svg{width:100%;display:block;fill:#050302;filter:drop-shadow(0 0 4px rgba(255,150,60,.9)) drop-shadow(0 0 14px rgba(255,120,30,.6))}
 .walker .refl{transform:scaleY(-1);opacity:.25;filter:blur(1px);-webkit-mask:linear-gradient(to top,#000,transparent 70%);mask:linear-gradient(to top,#000,transparent 70%)}
 
@@ -350,6 +370,8 @@ button{cursor:pointer}
   <main class="stage">
     <div class="clock-wrap" id="clockWrap">
       <svg id="clock" viewBox="-320 -320 640 640" role="img" aria-label="Spinning clock wheel: moves 1 to 6, Resilience card, Popup card"></svg>
+      <canvas id="spinfx" aria-hidden="true"></canvas>
+      <div class="spin-banner" id="spinBanner" aria-hidden="true"></div>
       <button class="hub" id="hubBtn" aria-label="Spin the clock"><span class="breathe"></span>NOW<small>SPIN</small></button>
       <div class="walker">
         <svg viewBox="0 0 40 100"><circle cx="20" cy="9" r="7.5"/><path d="M10 21 Q20 14 30 21 L32 52 L27.5 53 L26.5 34 L25.5 57 L28.5 97 L22 98 L20 63 L18 98 L11.5 97 L14.5 57 L13.5 34 L12.5 53 L8 52Z"/></svg>
@@ -381,6 +403,7 @@ button{cursor:pointer}
   <div class="res-bg" id="resBg"></div>
   <div class="res-panel" id="resPanel"></div>
 </div>
+<div id="flash" aria-hidden="true"></div>
 <div class="sr" aria-live="assertive" id="announce"></div>
 
 <audio id="music" src="assets/audio/clockwise-ambient.mp3" loop preload="auto"></audio>
@@ -666,7 +689,7 @@ function startMusic(){
 function stopMusic(){ clearInterval(fadeTimer); music.pause(); state.musicWanted=false; updateMusicUI(); save(); }
 function updateMusicUI(){
   const on=!music.paused; const b=$('#musicBtn');
-  b.setAttribute('aria-pressed',on); $('#musicLbl').textContent= on ? 'Music on' : 'Music';
+  b.setAttribute('aria-pressed',on); $('#musicLbl').textContent='Music';
   $('#musicIco').innerHTML = on ? '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>' : '<path d="M8 5v14l11-7z"/>';
 }
 music.addEventListener('play',updateMusicUI); music.addEventListener('pause',updateMusicUI);
@@ -687,13 +710,20 @@ function noise(dur,peak=.3,when=0,filt='bandpass',f1=1200,f2){ if(!ac||!state.sf
   const len=Math.ceil(ac.sampleRate*dur), buf=ac.createBuffer(1,len,ac.sampleRate), d=buf.getChannelData(0); for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
   const src=ac.createBufferSource(); src.buffer=buf; const fl=ac.createBiquadFilter(); fl.type=filt; fl.frequency.setValueAtTime(f1,t); if(f2) fl.frequency.exponentialRampToValueAtTime(f2,t+dur); fl.Q.value=1.2;
   const gn=ac.createGain(); env(gn,t,.01,peak,dur); src.connect(fl).connect(gn).connect(sfxGain); src.start(t); src.stop(t+dur+.05); }
+const rnd=(a,b)=>a+(b-a)*Math.random();
 const SFX={
-  tick(){ tone(2100,.03,'square',.06); tone(1050,.05,'triangle',.08); },
+  tick(m){ const f=m?m.tick:2100; tone(f,.03,'square',.06); tone(f/2,.05,'triangle',.09); },
+  charge(){ noise(.45,.2,0,'highpass',500,7000); tone(180,.45,'sawtooth',.07,0,1100); tone(90,.5,'sine',.25,0,45); },
+  boom(){ tone(120,.9,'sine',.55,0,34); noise(.5,.32,0,'lowpass',1600,90); },
+  reveal(){ noise(.45,.22,0,'bandpass',450,5200); [1568,2093,2637,3136].forEach((fq,i)=>tone(fq,.55,'triangle',.06,.12+i*.06)); },
+  slam(){ SFX.boom(); tone(392,.7,'triangle',.16); tone(587,.6,'sine',.1,.02); },
+  flip(){ noise(.12,.28,0,'bandpass',700,4200); noise(.13,.22,.14,'bandpass',4200,800); },
+  close(){ noise(.28,.15,0,'bandpass',3600,380); tone(660,.15,'sine',.05,0,330); },
   whoosh(){ noise(1.1,.22,0,'bandpass',300,2600); tone(110,1.2,'sine',.12,0,220); },
   land(){ tone(196,.9,'triangle',.25); tone(294,.7,'sine',.14,.02); noise(.15,.2,0,'lowpass',900); },
   step(i){ tone(523.25*Math.pow(2,[0,2,4,7,9,12][i%6]/12),.35,'sine',.22); tone(1046.5*Math.pow(2,[0,2,4,7,9,12][i%6]/12),.25,'triangle',.05); },
-  resilience(){ tone(220,.9,'sawtooth',.06,0,880); [523.25,659.25,783.99,1046.5].forEach((fq,i)=>tone(fq,.8,'sine',.18,.55+i*.09)); noise(.9,.06,.5,'highpass',5000); },
-  popup(){ noise(1.2,.55,0,'lowpass',2400,120); tone(150,.9,'sine',.45,0,38); tone(70,.6,'square',.08,.02,30); },
+  resilience(){ tone(220,.9,'sawtooth',.08,0,880); tone(110,1,'square',.04,0,440); [523.25,659.25,783.99,1046.5,1318.5].forEach((fq,i)=>tone(fq,.9,'sine',.18,.55+i*.09)); noise(1,.08,.5,'highpass',5000); tone(80,.6,'sine',.35,.55,160); },
+  popup(){ noise(1.3,.6,0,'lowpass',3000,110); tone(160,1.1,'sine',.55,0,30); tone(60,1.3,'sine',.45,.03,24); tone(70,.6,'square',.1,.02,30); noise(.7,.25,.08,'highpass',2500,400); for(let i=0;i<6;i++) tone(rnd(1800,5000),.08,'sine',.05,.25+i*.07); },
   plus(){ tone(660,.09,'triangle',.16); tone(990,.1,'triangle',.12,.05); },
   minus(){ tone(520,.09,'triangle',.14); tone(330,.12,'triangle',.12,.05); },
   ui(){ tone(880,.05,'sine',.08); },
@@ -770,6 +800,124 @@ $('#sfxVol').addEventListener('change',()=>{ ensureAC(); SFX.tick(); });
 let angle=-SEG/2, spinning=false;
 function setHand(a){ hand.setAttribute('transform',`rotate(${a.toFixed(2)})`); }
 function randInt(n){ if(window.crypto&&crypto.getRandomValues){ const u=new Uint32Array(1); const lim=Math.floor(0xFFFFFFFF/n)*n; let x; do{crypto.getRandomValues(u);x=u[0]}while(x>=lim); return x%n; } return Math.floor(Math.random()*n); }
+/* ---------- spin modes: look + sound change every spin ---------- */
+const MODES=[
+  {id:'warp',    name:'Time Warp',     c1:'255,155,47',  c2:'255,228,170', osc:'sawtooth', base:70,  range:280, tick:2100, fl:.16},
+  {id:'storm',   name:'Shatter Storm', c1:'215,222,235', c2:'41,201,255',  osc:'triangle', base:120, range:220, tick:3300, fl:.24},
+  {id:'volt',    name:'Overcharge',    c1:'41,201,255',  c2:'215,248,255', osc:'square',   base:55,  range:190, tick:2600, fl:.30},
+  {id:'inferno', name:'Inferno',       c1:'255,92,24',   c2:'255,200,80',  osc:'sawtooth', base:44,  range:130, tick:1500, fl:.20},
+  {id:'vortex',  name:'Vortex',        c1:'170,122,255', c2:'60,215,255',  osc:'sine',     base:95,  range:360, tick:1800, fl:.12},
+];
+let lastMode=-1;
+function pickMode(){ let i; do{ i=randInt(MODES.length); }while(i===lastMode); lastMode=i; return MODES[i]; }
+
+function engineStart(m){
+  if(!ac||!state.sfxOn) return null;
+  const t=ac.currentTime, out=ac.createGain();
+  out.gain.setValueAtTime(0.0001,t); out.gain.exponentialRampToValueAtTime(0.22,t+.3); out.connect(sfxGain);
+  const o=ac.createOscillator(), o2=ac.createOscillator(); o.type=o2.type=m.osc; o.frequency.value=m.base; o2.frequency.value=m.base*1.505;
+  const og=ac.createGain(); og.gain.value=m.id==='storm'?.35:.55;
+  const lp=ac.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=600; lp.Q.value=m.id==='vortex'?14:6;
+  o.connect(og); o2.connect(og); og.connect(lp); lp.connect(out);
+  const lfo=ac.createOscillator(), lg=ac.createGain();
+  lfo.frequency.value={warp:6,storm:11,volt:23,inferno:4,vortex:2.5}[m.id]; lg.gain.value={warp:18,storm:6,volt:30,inferno:8,vortex:70}[m.id];
+  lfo.connect(lg); lg.connect(o.frequency); lg.connect(o2.frequency);
+  const nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate), d=nb.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+  const ns=ac.createBufferSource(); ns.buffer=nb; ns.loop=true;
+  const bp=ac.createBiquadFilter(); bp.type='bandpass'; bp.Q.value=1.4; bp.frequency.value=800;
+  const ng=ac.createGain(); ng.gain.value={warp:.5,storm:.9,volt:.35,inferno:1.1,vortex:.6}[m.id];
+  ns.connect(bp); bp.connect(ng); ng.connect(out);
+  [o,o2,lfo,ns].forEach(n=>n.start(t));
+  return {
+    update(I){ const now=ac.currentTime, f=m.base+m.range*I;
+      o.frequency.setTargetAtTime(f,now,.04); o2.frequency.setTargetAtTime(f*1.505,now,.04);
+      lp.frequency.setTargetAtTime(300+5200*I,now,.05); bp.frequency.setTargetAtTime(400+4200*I,now,.05);
+      const r=Math.random();
+      if(m.id==='storm' && r<.03+.07*I) tone(rnd(2500,6500),.14,'sine',.07);
+      if(m.id==='volt'  && r<.03+.08*I){ noise(.06,.14,0,'highpass',3000); tone(rnd(1500,4200),.05,'square',.05); }
+      if(m.id==='inferno' && r<.06+.12*I) noise(.035,.16,0,'bandpass',rnd(1500,4500));
+      if(m.id==='vortex' && r<.02*I) tone(rnd(300,700),.4,'sine',.05,0,rnd(900,1600));
+    },
+    stop(){ const now=ac.currentTime; out.gain.cancelScheduledValues(now); out.gain.setValueAtTime(out.gain.value,now); out.gain.setTargetAtTime(0.0001,now,.08); [o,o2,lfo,ns].forEach(n=>{try{n.stop(now+.6)}catch(e){}}); }
+  };
+}
+
+const sfCv=$('#spinfx'), sc=sfCv.getContext('2d'), cw=$('#clockWrap');
+const SF={on:false,emit:false,mode:MODES[0],parts:[],rings:[],a:0,pa:0,I:0,k:1,cx:0,cy:0,w:0,h:0,until:0,n:0};
+function sfSize(){ const r=sfCv.getBoundingClientRect(), dpr=Math.min(2,devicePixelRatio||1);
+  sfCv.width=Math.round(r.width*dpr); sfCv.height=Math.round(r.height*dpr); sc.setTransform(dpr,0,0,dpr,0,0);
+  SF.w=r.width; SF.h=r.height; SF.cx=r.width/2; SF.cy=r.height/2; SF.k=(r.width/1.6)/640; }
+const rad=deg=>(deg-90)*Math.PI/180;
+function polar(r,deg){ const a=rad(deg); return [SF.cx+Math.cos(a)*r, SF.cy+Math.sin(a)*r]; }
+function sfStart(m){ SF.mode=m; sfSize(); SF.parts=[]; SF.rings=[]; SF.emit=true; SF.until=Infinity; SF.n=0; if(!SF.on){ SF.on=true; requestAnimationFrame(sfLoop); } }
+function sfImpact(col){ SF.emit=false; const k=SF.k;
+  for(let i=0;i<3;i++) SF.rings.push({r:110*k,vr:(9+i*4)*k,life:1,decay:.022+i*.006,w:(10-i*3)*k,c:col});
+  for(let i=0;i<46;i++){ const a=Math.random()*360, sp=rnd(3,11)*k*3; const [x,y]=polar(250*k,a);
+    SF.parts.push({t:'dot',x,y,vx:Math.cos(rad(a))*sp,vy:Math.sin(rad(a))*sp,life:1,decay:rnd(.015,.03),s:rnd(1.5,3.5)*k*3,c:i%2?col:'255,255,255'}); }
+  SF.until=performance.now()+1500; }
+function lightning(a1,a2,r0,col,w){ const k=SF.k; sc.beginPath(); let first=true;
+  for(let a=a1;a<=a2;a+=rnd(3,7)){ const [x,y]=polar(r0+rnd(-16,16)*k,a); first?sc.moveTo(x,y):sc.lineTo(x,y); first=false; }
+  sc.strokeStyle=`rgba(${col},.25)`; sc.lineWidth=w*4; sc.stroke(); sc.strokeStyle=`rgba(255,255,255,.95)`; sc.lineWidth=w; sc.stroke(); }
+function sfEmit(){ const m=SF.mode, k=SF.k, I=SF.I, n=Math.round((reduceMotion?.4:1)*(2+7*I));
+  if(m.id==='warp'){
+    for(let i=0;i<n;i++){ const a=Math.random()*360, r=rnd(330,470)*k, sp=rnd(7,15)*k*(.6+I); const [x,y]=polar(r,a);
+      SF.parts.push({t:'streak',x,y,vx:-Math.cos(rad(a))*sp,vy:-Math.sin(rad(a))*sp,life:1,decay:.035,s:2*k+1,c:Math.random()<.5?m.c1:m.c2,minR:120*k}); }
+    if(SF.n%12===0) SF.rings.push({r:105*k,vr:(4+6*I)*k,life:1,decay:.025,w:4*k+1,c:m.c1});
+  } else if(m.id==='storm'){
+    for(let i=0;i<n;i++){ const a=Math.random()*360, sp=rnd(2,8)*k*(.5+I); const [x,y]=polar(rnd(262,292)*k,a);
+      SF.parts.push({t:'shard',x,y,vx:Math.cos(rad(a))*sp+Math.cos(rad(a+90))*sp*.6,vy:Math.sin(rad(a))*sp+Math.sin(rad(a+90))*sp*.6,life:1,decay:rnd(.012,.025),s:rnd(5,13)*k,rot:Math.random()*6,vr:rnd(-.3,.3),c:Math.random()<.55?m.c1:m.c2}); }
+    if(Math.random()<.10+.2*I){ const a=Math.random()*360; sc.beginPath(); let [x,y]=polar(266*k,a); sc.moveTo(x,y); let r=266*k,aa=a;
+      for(let j=0;j<6;j++){ r-=rnd(18,34)*k; aa+=rnd(-9,9); [x,y]=polar(r,aa); sc.lineTo(x,y); }
+      sc.strokeStyle=`rgba(${m.c2},.9)`; sc.lineWidth=2.2*k+.6; sc.stroke(); }
+  } else if(m.id==='volt'){
+    if(Math.random()<.45+.5*I){ const a=Math.random()*360; lightning(a,a+rnd(25,80),284*k,m.c1,1.6*k+.6); }
+    if(Math.random()<.25*I){ const a=Math.random()*360; lightning(a,a+rnd(15,40),236*k,m.c1,1.2*k+.5); }
+    const [tx,ty]=polar(244*k,SF.a);
+    for(let i=0;i<n;i++){ const ang=Math.random()*Math.PI*2, sp=rnd(2,9)*k*2;
+      SF.parts.push({t:'dot',x:tx,y:ty,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,life:1,decay:rnd(.04,.07),s:rnd(1,2.4)*k*2,c:Math.random()<.5?m.c1:m.c2}); }
+  } else if(m.id==='inferno'){
+    const [tx,ty]=polar(240*k,SF.a);
+    for(let i=0;i<n;i++){ const fromTip=Math.random()<.5, a=Math.random()*360; const [x,y]=fromTip?[tx,ty]:polar(278*k,a);
+      const ang=fromTip?Math.random()*Math.PI*2:rad(a); const sp=rnd(1,5)*k*2;
+      SF.parts.push({t:'dot',x,y,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp-1*k,ay:-.09*k,life:1,decay:rnd(.012,.03),s:rnd(1.5,4)*k*2,c:Math.random()<.5?m.c1:m.c2,flick:true}); }
+    sc.beginPath(); sc.arc(SF.cx,SF.cy,278*k,0,Math.PI*2); sc.strokeStyle=`rgba(${m.c1},${(.10+.25*I)*rnd(.6,1)})`; sc.lineWidth=(6+18*I)*k; sc.stroke();
+  } else {
+    for(let i=0;i<n;i++) SF.parts.push({t:'spiral',r:rnd(330,450)*k,th:Math.random()*Math.PI*2,vr:rnd(2.5,5)*k*(.6+I),w:rnd(.03,.06),life:1,decay:.006,s:rnd(1.2,3)*k*2,c:Math.random()<.5?m.c1:m.c2,minR:105*k,x:0,y:0});
+    if(SF.n%16===0) SF.rings.push({r:420*k,vr:-(5+5*I)*k,life:1,decay:.03,w:3*k+1,c:m.c2});
+  }
+}
+function sfLoop(now){
+  const m=SF.mode, k=SF.k; SF.n++;
+  sc.globalCompositeOperation='destination-out'; sc.fillStyle=`rgba(0,0,0,${SF.emit?m.fl:.22})`; sc.fillRect(0,0,SF.w,SF.h);
+  sc.globalCompositeOperation='lighter';
+  if(SF.emit){
+    // comet sweep behind the hand
+    const a0=Math.min(SF.pa,SF.a), a1=Math.max(SF.pa,SF.a);
+    if(a1-a0>.05){ sc.beginPath(); sc.arc(SF.cx,SF.cy,246*k,rad(a0),rad(a1)); sc.arc(SF.cx,SF.cy,96*k,rad(a1),rad(a0),true); sc.closePath();
+      sc.fillStyle=`rgba(${m.c1},${.10+.32*SF.I})`; sc.fill(); }
+    const [x,y]=polar(246*k,SF.a), [x0,y0]=polar(96*k,SF.a);
+    sc.strokeStyle=`rgba(${m.c2},${.35+.5*SF.I})`; sc.lineWidth=(3+8*SF.I)*k+1; sc.lineCap='round'; sc.beginPath(); sc.moveTo(x0,y0); sc.lineTo(x,y); sc.stroke();
+    sfEmit();
+  }
+  SF.pa=SF.a;
+  for(let i=SF.rings.length-1;i>=0;i--){ const r=SF.rings[i]; r.r+=r.vr; r.life-=r.decay; if(r.life<=0||r.r<=0){SF.rings.splice(i,1);continue;}
+    sc.beginPath(); sc.arc(SF.cx,SF.cy,r.r,0,Math.PI*2); sc.strokeStyle=`rgba(${r.c},${r.life*.8})`; sc.lineWidth=r.w*r.life+.5; sc.stroke(); }
+  for(let i=SF.parts.length-1;i>=0;i--){ const p=SF.parts[i]; p.life-=p.decay;
+    if(p.t==='spiral'){ p.th+=p.w*(1+300*k/p.r); p.r-=p.vr; p.x=SF.cx+Math.cos(p.th)*p.r; p.y=SF.cy+Math.sin(p.th)*p.r; if(p.r<p.minR) p.life=0; }
+    else { p.x+=p.vx; p.y+=p.vy; if(p.ay) p.vy+=p.ay; p.vx*=.985; p.vy*=.985;
+      if(p.minR && Math.hypot(p.x-SF.cx,p.y-SF.cy)<p.minR) p.life=0; }
+    if(p.life<=0){ SF.parts.splice(i,1); continue; }
+    const al=p.flick?p.life*rnd(.5,1):p.life;
+    if(p.t==='streak'){ sc.strokeStyle=`rgba(${p.c},${al})`; sc.lineWidth=p.s; sc.beginPath(); sc.moveTo(p.x,p.y); sc.lineTo(p.x-p.vx*4,p.y-p.vy*4); sc.stroke(); }
+    else if(p.t==='shard'){ p.rot+=p.vr; sc.save(); sc.translate(p.x,p.y); sc.rotate(p.rot); sc.fillStyle=`rgba(${p.c},${al*.85})`;
+      sc.beginPath(); sc.moveTo(0,-p.s); sc.lineTo(p.s*.7,p.s*.6); sc.lineTo(-p.s*.5,p.s*.4); sc.closePath(); sc.fill(); sc.restore(); }
+    else { sc.fillStyle=`rgba(${p.c},${al*.16})`; sc.beginPath(); sc.arc(p.x,p.y,p.s*2.6,0,6.283); sc.fill();
+      sc.fillStyle=`rgba(${p.c},${al})`; sc.beginPath(); sc.arc(p.x,p.y,p.s*.8,0,6.283); sc.fill(); }
+  }
+  if(now<SF.until) requestAnimationFrame(sfLoop); else { SF.on=false; sc.clearRect(0,0,SF.w,SF.h); }
+}
+addEventListener('resize',()=>{ if(SF.on) sfSize(); });
+
 function spin(forced){
   if(spinning || !$('#result').hidden) return;
   ensureAC(); if(state.musicWanted && music.paused && !musicStarted) startMusic();
@@ -777,24 +925,36 @@ function spin(forced){
   sectorEls.forEach(s=>s.classList.remove('won','hot'));
   let idx = randInt(SECTORS.length);
   if(forced!=null){ const k=SECTORS.findIndex(s=>s.key===String(forced)||s.type===forced); if(k>=0) idx=k; }
+  const mode=pickMode();
+  cw.style.setProperty('--mc',mode.c1); cw.classList.remove('impact'); cw.classList.add('is-spinning'); document.body.classList.add('spinning'); cw.dataset.mode=mode.id;
+  const bn=$('#spinBanner'); bn.textContent=mode.name; bn.classList.remove('show'); void bn.offsetWidth; bn.classList.add('show');
   const jitter=(Math.random()-.5)*SEG*.7;
   const cur=((angle%360)+360)%360;
   const delta=((idx*SEG+jitter-cur)%360+360)%360;
   const turns = reduceMotion?2:5+randInt(2);
   const start=angle, end=angle+turns*360+delta, dur=reduceMotion?1600:4300+Math.random()*900;
-  const t0=performance.now(); let lastSec=Math.floor((start+SEG/2)/SEG);
-  SFX.whoosh();
+  const t0=performance.now(); let lastSec=Math.floor((start+SEG/2)/SEG), prev=start, vmax=1;
+  SFX.charge(); SFX.whoosh();
+  const engine=engineStart(mode);
+  SF.a=SF.pa=start; sfStart(mode);
   (function frame(now){
     const t=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-t,4);
     angle=start+(end-start)*e; setHand(angle);
+    const v=angle-prev; prev=angle; vmax=Math.max(vmax,v); const I=Math.min(1,v/vmax);
+    SF.a=angle; SF.I=I; if(engine) engine.update(I);
     const sec=Math.floor((angle+SEG/2)/SEG);
-    if(sec!==lastSec){ lastSec=sec; SFX.tick(); const si=((sec%SECTORS.length)+SECTORS.length)%SECTORS.length; sectorEls.forEach((s,k)=>s.classList.toggle('hot',k===si)); }
-    if(t<1) requestAnimationFrame(frame); else landed(idx);
+    if(sec!==lastSec){ lastSec=sec; SFX.tick(mode); const si=((sec%SECTORS.length)+SECTORS.length)%SECTORS.length; sectorEls.forEach((s,k)=>s.classList.toggle('hot',k===si)); }
+    if(t<1) requestAnimationFrame(frame); else { if(engine) engine.stop(); landed(idx); }
   })(t0);
 }
 function landed(idx){
-  SFX.land(); sectorEls.forEach(s=>s.classList.remove('hot')); sectorEls[idx].classList.add('won');
-  setTimeout(()=>showResult(SECTORS[idx]),550);
+  const s=SECTORS[idx], col = s.type==='resilience' ? '63,191,134' : s.type==='popup' ? '255,90,54' : '255,170,70';
+  SFX.land(); SFX.boom();
+  sectorEls.forEach(x=>x.classList.remove('hot')); sectorEls[idx].classList.add('won');
+  cw.classList.remove('is-spinning'); document.body.classList.remove('spinning'); void cw.offsetWidth; cw.classList.add('impact');
+  sfImpact(col);
+  const fl=$('#flash'); fl.style.setProperty('--fc',col); fl.classList.remove('go'); void fl.offsetWidth; fl.classList.add('go');
+  setTimeout(()=>showResult(s),650);
 }
 
 /* ================= RESULT POPUP ================= */
@@ -829,16 +989,17 @@ function showResult(s){
   $('#announce').textContent=`${team}: ${title}`;
   $('#resOk').addEventListener('click',closeResult);
   setTimeout(()=>$('#resOk').focus({preventScroll:true}),60);
-  if(kind==='moves'){ const pips=panel.querySelectorAll('.pips i'); pips.forEach((p,i)=>setTimeout(()=>{ p.classList.add('lit'); SFX.step(i); },500+i*230)); }
-  else if(kind==='resilience') setTimeout(SFX.resilience,250);
-  else setTimeout(SFX.popup,350);
+  SFX.reveal();
+  if(kind==='moves'){ setTimeout(SFX.slam,300); const pips=panel.querySelectorAll('.pips i'); pips.forEach((p,i)=>setTimeout(()=>{ p.classList.add('lit'); SFX.step(i); },700+i*230)); }
+  else if(kind==='resilience'){ setTimeout(SFX.flip,300); setTimeout(SFX.resilience,950); }
+  else { setTimeout(SFX.flip,300); setTimeout(SFX.popup,760); }
   const label = s.n ? `<b>${s.roman}</b> · ${s.n} move${s.n>1?'s':''}` : (kind==='resilience'?'<b>Resilience</b> card':'<b>Popup</b> card');
   $('#lastSpin').innerHTML=`Last spin · ${escapeHtml(team)} · ${label}`;
 }
 function closeResult(){
   if(resEl.hidden) return;
   resEl.hidden=true; spinning=false; $('#spinBtn').disabled=false; $('#hubBtn').disabled=false;
-  state.active=(state.active+1)%3; updateTurn(); save(); SFX.ui();
+  state.active=(state.active+1)%3; updateTurn(); save(); SFX.close();
   (lastFocus&&lastFocus.focus) ? lastFocus.focus({preventScroll:true}) : null;
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}

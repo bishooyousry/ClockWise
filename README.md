@@ -39,7 +39,10 @@ Tip: press **⛶ Full** for full-screen on a projector.
 - **Music** plays an original ambient loop (`assets/audio/clockwise-ambient.mp3`). Browsers block autoplay,
   so the music starts on your first interaction (for example, the first spin). Use the Music button to play or pause it,
   and the slider next to it to set the volume.
-- **SFX** (ticks, whoosh, chimes, power-up, explosion) are synthesised live with the Web Audio API
+- **Spin effects change every spin.** Each spin picks one of five styles (Time Warp, Shatter Storm, Overcharge,
+  Inferno, Vortex), never the same twice in a row. Each has its own colour, particle effects and engine sound
+  that speeds up and slows down with the hand, plus an impact shockwave and screen flash when it lands.
+- **SFX** (charge-up, spin engine, ticks, landing boom, popup reveal, number slam, card flip, power-up, explosion) are synthesised live with the Web Audio API
   and have their own on/off switch and volume slider.
 
 ## Project structure
