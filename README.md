@@ -18,11 +18,20 @@ Tip: press **⛶ Full** for full-screen on a projector.
 2. The team marked **Your turn** spins. Click **Spin the clock**, the glowing **NOW** hub, or press **Space**.
 3. The clock hand lands on one of 8 equal sectors:
 
-| Result | What the popup shows | What happens |
+Every result has its own popup, animation and sound:
+
+| Result | Popup identity | What happens |
 | --- | --- | --- |
-| **I – VI** | Big animated number + footstep pips | Move 1–6 spaces |
-| **Resilience** (green) | The Resilience card flips in | Draw a green Resilience card |
-| **Popup** (red) | The Popup card explodes in | Draw a red Popup card |
+| **I** | *One Tick*: silver clock, the second hand ticks once, soft bell | Move 1 space |
+| **II** | *Tick · Tock*: swinging pendulum, tick-tock with two bells | Move 2 spaces |
+| **III** | *Hourglass*: the hourglass flips and sand pours, three chimes | Move 3 spaces |
+| **IV** | *Quarter Chime*: turning gears, four-note clock-tower chime | Move 4 spaces |
+| **V** | *Time Rush*: speed lines, the number races in, rising arpeggio | Move 5 spaces |
+| **VI** | *Time Leap*: cyan portal, number bursts out, full fanfare | Move 6 spaces |
+| **Resilience** (green) | *Opportunity*: rising light, charging battery, uplifting chord; the card floats in | Draw a green card (a chance to gain time points) |
+| **Popup** (red) | *Time Lost*: red alarm, siren and warning stripes, clock rewinding, glitching title, explosion and a "losing" horn | Draw a red card (it can cost time points) |
+
+On the Resilience and Popup popups, an optional **+N / −N time points** button applies the current step to the team that spun.
 
 4. Press **Continue** (or Enter / Esc). The turn passes to the next team automatically.
    Use **Set turn** on any team card to change whose turn it is.
@@ -36,7 +45,7 @@ Tip: press **⛶ Full** for full-screen on a projector.
 
 ### Sound
 
-- **Music** plays an original ambient loop (`assets/audio/clockwise-ambient.mp3`). Browsers block autoplay,
+- **Music** plays an original time-themed board-game loop (tick-tock clock, marimba, plucked bass, a clock bell and a celesta motif) (`assets/audio/clockwise-ambient.mp3`). Browsers block autoplay,
   so the music starts on your first interaction (for example, the first spin). Use the Music button to play or pause it,
   and the slider next to it to set the volume.
 - **Spin effects change every spin.** Each spin picks one of five styles (Time Warp, Shatter Storm, Overcharge,

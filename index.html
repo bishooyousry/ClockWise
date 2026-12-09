@@ -238,7 +238,7 @@ body.spinning .eras{opacity:.1}
 .pips{display:flex;justify-content:center;gap:10px;margin:14px 0 2px}
 .pips i{width:16px;height:16px;border-radius:50%;border:1px solid var(--amber);opacity:.25;transition:all .25s}
 .pips i.lit{opacity:1;background:var(--amber);box-shadow:0 0 14px var(--amber)}
-.res-card{perspective:1200px;margin:6px auto 4px;width:min(232px,52vw,calc((94svh - 260px)*.696))}
+.res-card{perspective:1200px;margin:6px auto 4px;width:min(224px,50vw,calc((94svh - 350px)*.696))}
 .card3d{position:relative;aspect-ratio:692/994;transform-style:preserve-3d;animation:flip 1.1s cubic-bezier(.3,1.3,.5,1) .25s both}
 @keyframes flip{from{transform:rotateY(180deg) scale(.7) translateY(30px)}}
 .face{position:absolute;inset:0;border-radius:7%/5%;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
@@ -257,6 +257,90 @@ body.spinning .eras{opacity:.1}
 .burst i{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--bc);box-shadow:0 0 10px var(--bc);animation:boom 1s cubic-bezier(.1,.8,.3,1) var(--bd) forwards;opacity:0}
 @keyframes boom{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--bx),var(--by)) scale(.3)}}
 
+/* ---- per-result popup identities ---- */
+.res-panel{--kr:255,155,47;--ri:.3;--rs:18s}
+.res-rays{opacity:var(--ri);animation-duration:var(--rs)}
+.res-num{color:#fff;text-shadow:0 0 24px rgba(var(--kr),1),0 0 60px rgba(var(--kr),.8)}
+.res-roman{color:rgba(var(--kr),1)}
+.res-label{color:rgba(var(--kr),1)}
+.pips i{border-color:rgba(var(--kr),1)}
+.pips i.lit{background:rgba(var(--kr),1);box-shadow:0 0 14px rgba(var(--kr),1)}
+.res-tag{display:inline-flex;align-items:center;gap:8px;margin:2px auto 6px;padding:6px 14px;border-radius:999px;font:700 11px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;
+  color:rgba(var(--kr),1);background:rgba(var(--kr),.12);border:1px solid rgba(var(--kr),.55);box-shadow:0 0 18px rgba(var(--kr),.3)}
+.res-tag svg{width:22px!important;height:22px!important;flex:none}
+.res-icon{width:84px;height:84px;margin:0 auto -4px;color:rgba(var(--kr),1);filter:drop-shadow(0 0 10px rgba(var(--kr),.8))}
+.res-icon svg,.res-tag svg{display:block;width:100%;height:100%;overflow:visible}
+.res-icon *, .res-tag svg *{transform-box:view-box}
+/* 1 · one tick */
+.ico-tick .hand{transform-origin:50px 50px;animation:oneTick 1.4s ease-out .35s both}
+@keyframes oneTick{0%,45%{transform:rotate(-30deg)}55%{transform:rotate(5deg)}62%,100%{transform:rotate(0)}}
+.res-panel[data-fx=tick] .res-num{font-size:118px;animation:numDrop .7s ease-out .2s both}
+@keyframes numDrop{from{opacity:0;transform:translateY(-34px)}}
+/* 2 · tick-tock pendulum */
+.ico-pend .arm{transform-origin:50px 6px;animation:pend 1s ease-in-out infinite alternate}
+@keyframes pend{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+.res-panel[data-fx=pendulum] .res-num{font-size:128px;transform-origin:50% -40%;animation:numSwing 1.6s cubic-bezier(.3,.6,.4,1) .15s both}
+@keyframes numSwing{0%{opacity:0;transform:rotate(-30deg)}20%{opacity:1;transform:rotate(18deg)}40%{transform:rotate(-10deg)}60%{transform:rotate(5deg)}80%{transform:rotate(-2deg)}100%{transform:rotate(0)}}
+/* 3 · hourglass */
+.ico-hg .glass{transform-origin:50px 50px;animation:hgFlip .8s cubic-bezier(.3,1.4,.5,1) .15s both}
+@keyframes hgFlip{from{transform:rotate(180deg)}}
+.ico-hg .top{transform-origin:50px 48px;animation:sandTop 2.6s linear .9s both}
+.ico-hg .bot{transform-origin:50px 88px;animation:sandBot 2.6s linear .9s both}
+.ico-hg .stream{stroke-dasharray:4 4;animation:stream .4s linear infinite}
+@keyframes sandTop{to{transform:scaleY(.15)}}@keyframes sandBot{from{transform:scaleY(.1)}}@keyframes stream{to{stroke-dashoffset:-8}}
+.res-panel[data-fx=hourglass] .res-num{font-size:136px;animation:numFlip .9s cubic-bezier(.3,1.4,.5,1) .3s both}
+@keyframes numFlip{from{opacity:0;transform:perspective(500px) rotateX(-180deg)}}
+/* 4 · quarter chime gears */
+.ico-gear .g1{transform-origin:38px 56px;animation:gearR 4s linear infinite}
+.ico-gear .g2{transform-origin:72px 30px;animation:gearL 3s linear infinite}
+@keyframes gearR{to{transform:rotate(360deg)}}@keyframes gearL{to{transform:rotate(-360deg)}}
+.res-panel[data-fx=gears] .res-num{font-size:146px;animation:slam .6s cubic-bezier(.2,1.6,.4,1) .2s both}
+/* 5 · time rush */
+.ico-rush path{animation:chev .6s ease-in-out infinite;opacity:.2}
+.ico-rush path:nth-child(2){animation-delay:.15s}.ico-rush path:nth-child(3){animation-delay:.3s}
+@keyframes chev{50%{opacity:1;transform:translateX(6px)}}
+.res-panel[data-fx=rush]::before{content:"";position:absolute;inset:0;z-index:0;opacity:.35;pointer-events:none;
+  background:repeating-linear-gradient(180deg,transparent 0 14px,rgba(var(--kr),.5) 14px 15px,transparent 15px 31px);
+  -webkit-mask:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);
+  background-size:220% 100%;animation:rushBg .35s linear infinite}
+@keyframes rushBg{from{background-position:0 0}to{background-position:-60px 0}}
+.res-panel[data-fx=rush] .res-num{font-size:156px;animation:numRush .55s cubic-bezier(.2,1.4,.4,1) .15s both}
+@keyframes numRush{from{opacity:0;transform:translateX(160%) skewX(-35deg);filter:blur(8px)}}
+/* 6 · time leap portal */
+.ico-portal circle.ring{transform-origin:50px 50px;animation:portal 1.6s ease-out infinite;fill:none;stroke:currentColor;stroke-width:2.5}
+.ico-portal circle.ring:nth-child(2){animation-delay:.53s}.ico-portal circle.ring:nth-child(3){animation-delay:1.06s}
+@keyframes portal{from{transform:scale(.1);opacity:1}to{transform:scale(1.25);opacity:0}}
+.res-panel[data-fx=portal]{animation:popIn .55s cubic-bezier(.2,1.5,.4,1) both,leapGlow 1.2s ease-in-out .6s 3}
+@keyframes leapGlow{50%{box-shadow:0 0 0 2px rgba(var(--kr),.9),0 0 140px rgba(var(--kr),.9),0 30px 80px #000}}
+.res-panel[data-fx=portal] .res-num{font-size:172px;animation:numPortal 1s cubic-bezier(.2,1.5,.4,1) .2s both}
+@keyframes numPortal{0%{opacity:0;transform:scale(0) rotate(-200deg);filter:brightness(4) blur(6px)}60%{filter:brightness(2)}}
+/* resilience = opportunity */
+.res-panel[data-fx=resilience]::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background:repeating-linear-gradient(90deg,transparent 0 22px,rgba(var(--kr),.28) 22px 26px,transparent 26px 48px);
+  -webkit-mask:linear-gradient(0deg,#000,transparent 85%);mask:linear-gradient(0deg,#000,transparent 85%);animation:shafts 2.4s ease-in-out infinite alternate}
+@keyframes shafts{from{opacity:.25;transform:translateY(12px)}to{opacity:.6;transform:translateY(-8px)}}
+.ico-batt .lvl{transform-origin:22px 50px;animation:charge01 1.6s ease-out .8s both}
+@keyframes charge01{from{transform:scaleX(0)}}
+.res-panel[data-fx=resilience] .card3d{animation:flip 1.1s cubic-bezier(.3,1.3,.5,1) .25s both,float 3s ease-in-out 1.5s infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+/* popup = problem, time lost */
+.res-panel[data-fx=popup]::before{content:"";position:absolute;left:50%;top:40%;width:1000px;height:1000px;margin:-500px 0 0 -500px;z-index:0;pointer-events:none;
+  background:conic-gradient(from 0deg,rgba(255,40,20,.55),transparent 22%,transparent 50%,rgba(255,40,20,.55) 52%,transparent 72%);animation:rays 1.1s linear infinite;
+  -webkit-mask:radial-gradient(circle,#000 5%,transparent 45%);mask:radial-gradient(circle,#000 5%,transparent 45%)}
+.res-panel[data-fx=popup]::after{content:"";position:absolute;left:0;right:0;top:0;height:10px;z-index:2;
+  background:repeating-linear-gradient(45deg,#ff5a36 0 12px,#140404 12px 24px);box-shadow:0 0 18px rgba(255,60,30,.7);animation:stripe .6s linear infinite}
+@keyframes stripe{to{background-position:34px 0}}
+.res-panel[data-fx=popup] .res-title{animation:glitch .25s steps(2) 1s 6}
+@keyframes glitch{0%{text-shadow:-3px 0 #ff2a2a,3px 0 #29c9ff;transform:translateX(-2px)}100%{text-shadow:3px 0 #ff2a2a,-3px 0 #29c9ff;transform:translateX(2px)}}
+.ico-rewind .hands{transform-origin:50px 50px;animation:rewind 1.2s linear infinite}
+@keyframes rewind{to{transform:rotate(-360deg)}}
+.result.alarm .res-bg{animation:fadeIn .3s ease,alarmBg .5s ease-in-out .2s 4}
+@keyframes alarmBg{50%{background:radial-gradient(circle at 50% 50%,rgba(140,10,0,.6),rgba(30,0,0,.92))}}
+.res-apply{display:block;margin:0 auto 12px;border:1px solid rgba(var(--kr),.7);border-radius:999px;padding:9px 18px;background:rgba(var(--kr),.14);
+  color:rgba(var(--kr),1);font:700 13px/1 var(--sans);letter-spacing:.06em}
+.res-apply:hover{background:rgba(var(--kr),.28)}
+.res-apply:disabled{opacity:.6;cursor:default}
+.res-panel[data-kind=resilience] .res-sub b{color:#7ff0b8}.res-panel[data-kind=popup] .res-sub b{color:#ff9c84}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ============ RESPONSIVE ============ */
@@ -718,6 +802,23 @@ const SFX={
   reveal(){ noise(.45,.22,0,'bandpass',450,5200); [1568,2093,2637,3136].forEach((fq,i)=>tone(fq,.55,'triangle',.06,.12+i*.06)); },
   slam(){ SFX.boom(); tone(392,.7,'triangle',.16); tone(587,.6,'sine',.1,.02); },
   flip(){ noise(.12,.28,0,'bandpass',700,4200); noise(.13,.22,.14,'bandpass',4200,800); },
+  bell(f,when=0,dur=1.4,peak=.16){ tone(f,dur,'sine',peak,when); tone(f*2.76,dur*.5,'sine',peak*.28,when); tone(f*5.4,dur*.25,'sine',peak*.1,when); },
+  clock(when=0,f=2000,peak=.1){ tone(f,.03,'square',peak*.6,when); tone(f*.5,.06,'triangle',peak,when); noise(.03,peak,when,'highpass',3000); },
+  move(n){
+    if(n===1){ SFX.clock(.35,1900,.16); SFX.bell(1046.5,.45,1.6,.12); }
+    else if(n===2){ SFX.clock(.15,2200,.15); SFX.clock(.55,1500,.15); SFX.bell(784,.15,1,.1); SFX.bell(659.3,.55,1.2,.1); }
+    else if(n===3){ noise(2.2,.07,.6,'lowpass',2200,700); [659.3,784,987.8].forEach((f,i)=>SFX.bell(f,.3+i*.28,1.3,.13)); }
+    else if(n===4){ [659.3,523.3,587.3,392].forEach((f,i)=>SFX.bell(f,.1+i*.38,1.6,.17)); for(let i=0;i<6;i++) SFX.clock(.05+i*.25,900,.05); }
+    else if(n===5){ noise(.55,.3,0,'bandpass',300,7000); [523.3,659.3,784,1046.5,1318.5].forEach((f,i)=>tone(f,.3,'triangle',.13,.12+i*.07)); SFX.boom(); }
+    else { SFX.boom(); [[261.6,329.6,392,523.3],[349.2,440,523.3,698.5]].forEach((ch,j)=>ch.forEach(f=>{ tone(f,1.3,'sawtooth',.045,.15+j*.5); tone(f*2,1,'sine',.04,.15+j*.5); }));
+      [523.3,659.3,784,1046.5,1318.5,1568].forEach((f,i)=>tone(f,.5,'sine',.1,1.1+i*.06)); noise(1.4,.08,.2,'highpass',6000); setTimeout(()=>SFX.boom(),1100); }
+  },
+  pip(i,n){ SFX.clock(0,1200+i*180,.08+n*.01); },
+  opportunity(){ [392,493.9,587.3,784].forEach(f=>{ tone(f,1.8,'sine',.09,.1); tone(f*1.005,1.8,'triangle',.03,.1); });
+    tone(200,1,'sawtooth',.06,.3,1300); [1046.5,1318.5,1568,2093,2637].forEach((f,i)=>SFX.bell(f,.9+i*.09,1,.07)); SFX.bell(1568,1.6,2,.12); tone(80,.6,'sine',.3,.9,160); },
+  trouble(){ for(let i=0;i<4;i++){ tone(i%2?660:880,.17,'square',.07,i*.2); } SFX.popup && setTimeout(SFX.popup,760);
+    for(let i=0;i<12;i++) SFX.clock(1.15+i*.045*(1-i/16),3200-i*190,.09);
+    tone(311,.45,'sawtooth',.07,1.9,293); tone(277,.45,'sawtooth',.07,2.35,262); tone(262,.9,'sawtooth',.08,2.8,200); },
   close(){ noise(.28,.15,0,'bandpass',3600,380); tone(660,.15,'sine',.05,0,330); },
   whoosh(){ noise(1.1,.22,0,'bandpass',300,2600); tone(110,1.2,'sine',.12,0,220); },
   land(){ tone(196,.9,'triangle',.25); tone(294,.7,'sine',.14,.02); noise(.15,.2,0,'lowpass',900); },
@@ -959,53 +1060,86 @@ function landed(idx){
 
 /* ================= RESULT POPUP ================= */
 const resEl=$('#result'), panel=$('#resPanel'); let lastFocus=null;
-function burst(colors,count,spread){
+function burst(colors,count,spread,mode){
   let h='<div class="burst">';
   for(let i=0;i<count;i++){const a=Math.random()*Math.PI*2, r=spread*(.4+Math.random()*.6);
-    h+=`<i style="--bx:${(Math.cos(a)*r).toFixed(0)}px;--by:${(Math.sin(a)*r).toFixed(0)}px;--bc:${colors[i%colors.length]};--bd:${(Math.random()*.25+.2).toFixed(2)}s"></i>`;}
+    const bx= mode==='rise' ? (Math.random()-.5)*spread*1.4 : Math.cos(a)*r, by= mode==='rise' ? -r*1.3 : Math.sin(a)*r;
+    h+=`<i style="--bx:${bx.toFixed(0)}px;--by:${by.toFixed(0)}px;--bc:${colors[i%colors.length]};--bd:${(Math.random()*(mode==='rise'?.9:.25)+.2).toFixed(2)}s"></i>`;}
   return h+'</div>';
 }
+const MOVE_FX={
+  1:{fx:'tick',      kr:'210,214,224', tag:'One Tick',      title:'One tick forward',  sub:'A single second passes. Move <b>1 space</b>.', ri:.12, rs:'60s', burst:0},
+  2:{fx:'pendulum',  kr:'236,204,150', tag:'Tick · Tock',   title:'Tick · Tock',       sub:'The pendulum swings twice. Move <b>2 spaces</b>.', ri:.18, rs:'40s', burst:8},
+  3:{fx:'hourglass', kr:'255,204,92',  tag:'Hourglass',     title:'The sand is falling', sub:'Three grains of time. Move <b>3 spaces</b>.', ri:.24, rs:'28s', burst:14},
+  4:{fx:'gears',     kr:'255,155,47',  tag:'Quarter Chime', title:'Quarter chime!',    sub:'The gears turn and the bells ring. Move <b>4 spaces</b>.', ri:.3, rs:'18s', burst:22},
+  5:{fx:'rush',      kr:'255,96,40',   tag:'Time Rush',     title:'Time rush!',        sub:'Time speeds up. Race ahead <b>5 spaces</b>.', ri:.4, rs:'9s', burst:32},
+  6:{fx:'portal',    kr:'41,201,255',  tag:'Time Leap',     title:'TIME LEAP!',        sub:'The biggest jump through time. Leap <b>6 spaces</b>.', ri:.55, rs:'5s', burst:52},
+};
+const ICONS={
+  tick:`<svg class="ico-tick" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="3"/>${Array.from({length:12},(_,i)=>`<line x1="50" y1="12" x2="50" y2="${i%3?18:22}" stroke="currentColor" stroke-width="${i%3?2:3.5}" transform="rotate(${i*30} 50 50)"/>`).join('')}<g class="hand"><line x1="50" y1="58" x2="50" y2="16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></g><circle cx="50" cy="50" r="4" fill="currentColor"/></svg>`,
+  pendulum:`<svg class="ico-pend" viewBox="0 0 100 100"><path d="M30 6h40" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><g class="arm"><line x1="50" y1="6" x2="50" y2="72" stroke="currentColor" stroke-width="2.5"/><circle cx="50" cy="80" r="11" fill="currentColor"/></g></svg>`,
+  hourglass:`<svg class="ico-hg" viewBox="0 0 100 100"><g class="glass"><path d="M28 8h44M28 92h44M32 8c0 22 16 30 16 42S32 70 32 92M68 8c0 22-16 30-16 42s16 20 16 42" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    <path class="top" d="M37 18h26c-2 14-10 22-13 30-3-8-11-16-13-30z" fill="currentColor" opacity=".85"/><line class="stream" x1="50" y1="50" x2="50" y2="86" stroke="currentColor" stroke-width="2"/>
+    <path class="bot" d="M34 88h32c-3-10-10-16-16-18-6 2-13 8-16 18z" fill="currentColor" opacity=".85"/></g></svg>`,
+  gears:`<svg class="ico-gear" viewBox="0 0 100 100"><path class="g1" d="${gearPath(38,56,26,10)}" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="38" cy="56" r="7" fill="currentColor"/>
+    <path class="g2" d="${gearPath(72,30,17,8)}" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="72" cy="30" r="4.5" fill="currentColor"/></svg>`,
+  rush:`<svg class="ico-rush" viewBox="0 0 100 100"><path d="M14 26l22 24-22 24" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 26l22 24-22 24" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M66 26l22 24-22 24" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  portal:`<svg class="ico-portal" viewBox="0 0 100 100"><circle class="ring" cx="50" cy="50" r="44"/><circle class="ring" cx="50" cy="50" r="44"/><circle class="ring" cx="50" cy="50" r="44"/><path d="M56 14L34 54h14l-6 32 24-42H52z" fill="currentColor"/></svg>`,
+  battery:`<svg class="ico-batt" viewBox="0 0 100 100"><rect x="14" y="30" width="66" height="40" rx="7" fill="none" stroke="currentColor" stroke-width="5"/><rect x="82" y="42" width="8" height="16" rx="2" fill="currentColor"/><rect class="lvl" x="22" y="37" width="51" height="26" rx="3" fill="currentColor" opacity=".9"/><path d="M52 32L40 52h9l-4 16 14-21h-9z" fill="#0b0c2a"/></svg>`,
+  rewind:`<svg class="ico-rewind" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="5"/><g class="hands"><line x1="50" y1="50" x2="50" y2="22" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><line x1="50" y1="50" x2="68" y2="56" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></g><path d="M6 20l10 16 14-12" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+};
+function gearPath(cx,cy,r,teeth){ let d=''; const ri=r*.78, n=teeth*4;
+  for(let i=0;i<n;i++){ const a=i/n*Math.PI*2, rr2=(i%4<2)?r:ri; const x=cx+Math.cos(a)*rr2, y=cy+Math.sin(a)*rr2; d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1); }
+  return d+'Z'; }
 function showResult(s){
-  const team=state.teams[state.active].name||ERAS[state.active].name;
+  const team=state.teams[state.active].name||ERAS[state.active].name, ti=state.active;
   const kind = s.n ? 'moves' : s.type;
-  panel.dataset.kind=kind; panel.className='res-panel'+(kind==='popup'?' shake':'');
-  let body='', title='', sub='';
+  const T = s.n ? MOVE_FX[s.n] : kind==='resilience'
+    ? {fx:'resilience',kr:'63,191,134',tag:'Opportunity',title:'Resilience · Opportunity!',sub:'Bounce back stronger. Draw a <b>green card</b>: a chance to gain time points.',ri:.35,rs:'14s'}
+    : {fx:'popup',kr:'255,72,40',tag:'Time Lost',title:'Popup! Trouble strikes',sub:'A problem hits your team. Draw a <b>red card</b>: it can cost you time points.',ri:.0,rs:'10s'};
+  panel.dataset.kind=kind; panel.dataset.fx=T.fx; panel.className='res-panel'+(kind==='popup'?' shake':'');
+  panel.style.cssText=`--k:rgb(${T.kr});--kr:${T.kr};--ri:${T.ri};--rs:${T.rs}`;
+  resEl.classList.toggle('alarm',kind==='popup');
+  const cardBack=`<div class="face back"><div class="ring">CW</div><img src="assets/img/skills-bank-logo-light.png" alt=""></div>`;
+  let body='', apply='';
   if(kind==='moves'){
-    title=`Move ${s.n} space${s.n>1?'s':''}`; sub='Advance your token along the board.';
-    body=`<div class="res-moves"><span class="res-roman">${s.roman}</span><span class="res-num">${s.n}</span><span class="res-label">${s.n>1?'MOVES':'MOVE'}</span></div>
-      <div class="pips">${'<i></i>'.repeat(s.n)}</div>${burst(['#ffd08a','#ff9b2f','#fff'],22,170)}`;
+    const col=`rgb(${T.kr})`;
+    body=`<span class="res-tag">${T.tag}</span><div class="res-icon">${ICONS[T.fx]}</div>
+      <div class="res-moves"><span class="res-roman">${s.roman}</span><span class="res-num">${s.n}</span><span class="res-label">${s.n>1?'MOVES':'MOVE'}</span></div>
+      <div class="pips">${'<i></i>'.repeat(s.n)}</div>${T.burst?burst([col,'#fff',col],T.burst,120+s.n*28):''}`;
   } else if(kind==='resilience'){
-    title='Resilience Card'; sub='Draw a green Resilience card and follow its instruction.';
-    body=`<div class="res-card"><div class="card3d"><div class="face front"><img src="assets/img/resilience-card.jpg" alt="Resilience card"></div>
-      <div class="face back"><div class="ring">CW</div><img src="assets/img/skills-bank-logo-light.png" alt=""></div></div></div>${burst(['#3fbf86','#a6ffd4','#ffc21a'],26,190)}`;
+    body=`<span class="res-tag">${ICONS.battery}+ ${T.tag}</span>
+      <div class="res-card"><div class="card3d"><div class="face front"><img src="assets/img/resilience-card.jpg" alt="Resilience card"></div>${cardBack}</div></div>${burst(['#3fbf86','#a6ffd4','#ffc21a','#fff'],30,200,'rise')}`;
+    apply=`<button class="res-apply" data-dir="1">+${state.step} time points to ${escapeHtml(team)}</button>`;
   } else {
-    title='Popup Card!'; sub='Something unexpected happened. Draw a red Popup card.';
-    body=`<div class="res-card"><div class="card3d"><div class="face front"><img src="assets/img/popup-card.jpg" alt="Popup card"></div>
-      <div class="face back"><div class="ring">CW</div><img src="assets/img/skills-bank-logo-light.png" alt=""></div></div></div>${burst(['#ff5a36','#ffb21a','#fff','#ff8c3a'],40,260)}`;
+    body=`<span class="res-tag">${ICONS.rewind}− ${T.tag}</span>
+      <div class="res-card"><div class="card3d"><div class="face front"><img src="assets/img/popup-card.jpg" alt="Popup card"></div>${cardBack}</div></div>${burst(['#ff5a36','#ffb21a','#fff','#ff8c3a'],44,270)}`;
+    apply=`<button class="res-apply" data-dir="-1">−${state.step} time points from ${escapeHtml(team)}</button>`;
   }
   panel.innerHTML=`<div class="res-rays"></div><p class="res-team">Turn · <b>${escapeHtml(team)}</b></p>${body}
-    <h2 class="res-title" id="resTitle">${title}</h2><p class="res-sub">${sub}</p><button class="res-ok" id="resOk">Continue</button>`;
+    <h2 class="res-title" id="resTitle">${T.title}</h2><p class="res-sub">${T.sub}</p>${apply}<button class="res-ok" id="resOk">Continue</button>`;
   lastFocus=document.activeElement; resEl.hidden=false;
-  $('#announce').textContent=`${team}: ${title}`;
+  $('#announce').textContent=`${team}: ${T.title}`;
   $('#resOk').addEventListener('click',closeResult);
+  const ap=panel.querySelector('.res-apply');
+  if(ap) ap.addEventListener('click',()=>{ const d=+ap.dataset.dir; addScore(ti,d); ap.disabled=true; ap.textContent=(d>0?'+':'−')+state.step+' applied ✓'; });
   setTimeout(()=>$('#resOk').focus({preventScroll:true}),60);
-  SFX.reveal();
-  if(kind==='moves'){ setTimeout(SFX.slam,300); const pips=panel.querySelectorAll('.pips i'); pips.forEach((p,i)=>setTimeout(()=>{ p.classList.add('lit'); SFX.step(i); },700+i*230)); }
-  else if(kind==='resilience'){ setTimeout(SFX.flip,300); setTimeout(SFX.resilience,950); }
-  else { setTimeout(SFX.flip,300); setTimeout(SFX.popup,760); }
-  const label = s.n ? `<b>${s.roman}</b> · ${s.n} move${s.n>1?'s':''}` : (kind==='resilience'?'<b>Resilience</b> card':'<b>Popup</b> card');
+  if(kind==='moves'){ SFX.move(s.n); const pips=panel.querySelectorAll('.pips i'); const t0=[0,900,1100,1000,800,1300][s.n-1]; pips.forEach((p,i)=>setTimeout(()=>{ p.classList.add('lit'); SFX.pip(i,s.n); },t0+i*190)); }
+  else if(kind==='resilience'){ SFX.opportunity(); setTimeout(SFX.flip,300); }
+  else { SFX.trouble(); setTimeout(SFX.flip,300); }
+  const label = s.n ? `<b>${s.roman}</b> · ${T.tag} · ${s.n} move${s.n>1?'s':''}` : (kind==='resilience'?'<b>Resilience</b> · opportunity':'<b>Popup</b> · time lost');
   $('#lastSpin').innerHTML=`Last spin · ${escapeHtml(team)} · ${label}`;
 }
 function closeResult(){
   if(resEl.hidden) return;
-  resEl.hidden=true; spinning=false; $('#spinBtn').disabled=false; $('#hubBtn').disabled=false;
+  resEl.hidden=true; resEl.classList.remove('alarm'); spinning=false; $('#spinBtn').disabled=false; $('#hubBtn').disabled=false;
   state.active=(state.active+1)%3; updateTurn(); save(); SFX.close();
   (lastFocus&&lastFocus.focus) ? lastFocus.focus({preventScroll:true}) : null;
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 $('#resBg').addEventListener('click',closeResult);
 addEventListener('keydown',e=>{
-  if(!resEl.hidden && (e.key==='Escape'||e.key==='Enter')){ e.preventDefault(); closeResult(); return; }
+  if(!resEl.hidden && (e.key==='Escape'||(e.key==='Enter'&&!document.activeElement.classList.contains('res-apply')))){ e.preventDefault(); closeResult(); return; }
   if(e.code==='Space' && resEl.hidden && !/INPUT|BUTTON|TEXTAREA/.test(document.activeElement.tagName)){ e.preventDefault(); spin(); }
 });
 $('#spinBtn').addEventListener('click',()=>spin());
