@@ -16,7 +16,7 @@ Tip: press **⛶ Full** for full-screen on a projector.
 
 1. Edit the three team names (tap the name to type).
 2. The team marked **Your turn** spins. Click **Spin the clock**, the glowing **NOW** hub, or press **Space**.
-3. The clock hand lands on one of 8 equal sectors:
+3. The clock hand lands on one of 9 equal sectors:
 
 Every result has its own popup, animation and sound:
 
@@ -29,9 +29,10 @@ Every result has its own popup, animation and sound:
 | **V** | *Time Rush*: speed lines, the number races in, rising arpeggio | Move 5 spaces |
 | **VI** | *Time Leap*: cyan portal, number bursts out, full fanfare | Move 6 spaces |
 | **Resilience** (green) | *Opportunity*: rising light, charging battery, uplifting chord; the card floats in | Draw a green card (a chance to gain time points) |
+| **Role Play** (purple) | *Lights, camera, action*: curtains open, spotlight sweeps over comedy/tragedy masks, ACTION! stamp, drum roll, ta-da and applause | The team acts out a role play |
 | **Popup** (red) | *Time Lost*: red alarm, siren and warning stripes, clock rewinding, glitching title, explosion and a "losing" horn | Draw a red card (it can cost time points) |
 
-On the Resilience and Popup popups, an optional **+N / −N time points** button applies the current step to the team that spun.
+On the Resilience, Role Play and Popup popups, an optional **+N / −N time points** button applies the current step to the team that spun.
 
 4. Press **Continue** (or Enter / Esc). The turn passes to the next team automatically.
    Use **Set turn** on any team card to change whose turn it is.
@@ -75,7 +76,7 @@ ffmpeg -i music.wav -codec:a libmp3lame -b:a 112k assets/audio/clockwise-ambient
 
 ## Facilitator / testing hook
 
-Open the browser console and run `ClockWise.spin('R')`, `ClockWise.spin('P')` or `ClockWise.spin(4)`
+Open the browser console and run `ClockWise.spin('R')`, `ClockWise.spin('P')`, `ClockWise.spin('RP')` or `ClockWise.spin(4)`
 to force a specific result (useful for demos). `ClockWise.spin()` gives a fair random spin (crypto RNG).
 
 ## Credits
