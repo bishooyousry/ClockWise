@@ -18,6 +18,8 @@ Tip: press **⛶ Full** for full-screen on a projector.
 2. The team marked **Your turn** spins. Click **Spin the clock**, the glowing **NOW** hub, or press **Space**.
 3. The clock hand lands on one of 9 equal sectors:
 
+**Opening round:** the first 3 spins after a reset (one per team) always land on a move (I–VI). After that, all 9 sectors are random.
+
 Every result has its own popup, animation and sound:
 
 | Result | Popup identity | What happens |
