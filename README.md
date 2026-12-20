@@ -17,10 +17,12 @@ Tip: press **⛶ Full** for full-screen on a projector.
 ### 1 · New game scene
 When the page opens (or when you press **New game**), a setup scene appears:
 
-1. **Players:** type everyone's name, one per line (or separated by commas).
-2. **Teams:** the wheel splits the names at random into 3 teams of equal size (when the number isn't divisible by 3, teams differ by one player at most). Press **Reshuffle** for a new split, and rename the teams if you like.
-3. **Leaders:** each team chooses its leader. Tap a name to give it the crown.
-4. **Start the game:** every team starts with the starting points (default 10). You can also **Skip names** and play with the team names only.
+1. **Players:** one name per box. **Enter** opens the next box, **Backspace** on an empty box removes it, and pasting a list splits it into boxes by itself. Duplicates are marked in red and skipped.
+2. **Teams (the shuffle show):** the names spin in a vortex around the clock, then fly one by one into 3 teams of equal size (when the number isn't divisible by 3, teams differ by one player at most). **Reshuffle** plays it again. You can rename the teams here.
+3. **Leaders:** each team crowns its leader: tap a name, or press **Let fate decide** for a roulette. The leader gets a golden throne.
+4. **Start the game:** every team starts with the starting points (default 10). You can also **Skip names**.
+
+The leader of each team is always shown on its card with a golden crown plaque, and in every result popup.
 
 ### 2 · Spinning
 - Choose the team under **Spin for** (Past / Present / Future), or press **Set turn** on a team card. The turn does **not** move on by itself, so the facilitator can spin for the same team several times. (You can switch automatic turns back on in ⚙ Rules.)
@@ -90,6 +92,16 @@ To regenerate the music:
 python3 tools/make_music.py music.wav
 ffmpeg -i music.wav -codec:a libmp3lame -b:a 112k assets/audio/clockwise-ambient.mp3
 ```
+
+## Live session (several devices on one game)
+
+Press **Solo** in the header → **Create a live session**. You get a 5-character code and a link. Anyone who opens the link (or types the code in **Join**) sees and controls the same game: the setup scene (names, shuffle, leaders), the team picker, scores, rules and every spin and result popup.
+
+- Sync uses the free public relay **ntfy.sh** (no account, no server to install). It needs internet. Without it, the game keeps working on each device on its own (Solo).
+- The code is not a password and the relay is public: don't type confidential information.
+- A device that joins late gets the current state (teams, leaders, scores). Spins that already happened are not replayed.
+- Several people can click at the same time; the last change wins.
+- `?relay=https://your-ntfy-server` uses your own ntfy server instead.
 
 ## Facilitator / testing hook
 

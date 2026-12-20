@@ -197,9 +197,19 @@ body.spinning .eras{opacity:.1}
 .team-name{width:100%;border:0;border-bottom:1px dashed color-mix(in srgb,var(--c) 45%,transparent);background:transparent;padding:4px 2px 6px;
   font:700 clamp(15px,1.35vw,19px)/1.2 var(--sans);color:#fff;letter-spacing:.02em}
 .team-name:focus{outline:none;border-bottom-style:solid;border-bottom-color:var(--c)}
-.team-meta{margin-top:5px;font-size:12px;color:#aeb3bd;display:flex;align-items:center;gap:6px;min-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.team-meta svg{width:14px;height:14px;fill:var(--c);flex:none}
-.team-meta b{color:#fff;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+:root{--gold:#f5c451;--gold-hi:#fff1c1;--gold-lo:#b97f10}
+.team-meta{margin-top:7px;min-height:0}
+.plaque{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:5px 12px 5px 6px;border-radius:999px;
+  background:linear-gradient(180deg,rgba(60,40,6,.85),rgba(20,12,2,.9));border:1px solid rgba(245,196,81,.75);
+  box-shadow:0 0 18px rgba(245,196,81,.28),inset 0 1px 0 rgba(255,241,193,.25)}
+.plaque .cr{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#fff1c1,#f5c451 55%,#b97f10);box-shadow:0 0 10px rgba(245,196,81,.7)}
+.plaque .cr svg{width:16px;height:16px;fill:#3a2604}
+.plaque .lt{display:flex;flex-direction:column;min-width:0;line-height:1.05}
+.plaque small{font:700 9px var(--sans);letter-spacing:.28em;color:var(--gold)}
+.plaque b{font:700 17px var(--serif);letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  background:linear-gradient(180deg,#fff1c1,#f5c451 60%,#d99a1c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.plaque i{font-style:normal;font-size:11.5px;color:#aeb3bd;white-space:nowrap;margin-left:2px}
+.team.active .plaque{box-shadow:0 0 26px rgba(245,196,81,.5),inset 0 1px 0 rgba(255,241,193,.3)}
 
 /* ============ SETUP SCENE ============ */
 #setup{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px;
@@ -246,6 +256,69 @@ button.m:hover{background:color-mix(in srgb,var(--c) 22%,transparent)}
 .m svg{width:14px;height:14px;fill:currentColor}
 .su-col .lead{margin-top:10px;font-size:12.5px;color:#aeb3bd;min-height:18px}.su-col .lead b{color:var(--c)}
 .su-hint{font-size:13px;color:#9aa0aa}
+/* name boxes */
+.su-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.nb{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 8px;border-radius:14px;background:rgba(0,0,0,.4);border:1px solid rgba(234,242,253,.16);transition:border-color .2s,box-shadow .2s}
+.nb:focus-within{border-color:var(--amber);box-shadow:0 0 0 3px rgba(255,155,47,.18)}
+.nb.dup{border-color:var(--red);box-shadow:0 0 0 3px rgba(255,90,54,.18)}
+.nb .no{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--serif);color:var(--amber-hi);border:1px solid rgba(255,155,47,.5)}
+.nb input{flex:1;min-width:0;border:0;background:transparent;color:#fff;font:600 16px var(--sans);padding:6px 2px}
+.nb input:focus{outline:none}
+.nb .x{flex:none;width:28px;height:28px;border:0;border-radius:50%;background:rgba(255,255,255,.06);color:#aeb3bd;font-size:16px;line-height:1}
+.nb .x:hover{background:rgba(255,90,54,.25);color:#fff}
+.su-add{margin-top:12px;border:1px dashed rgba(255,155,47,.6);background:rgba(255,155,47,.06);color:var(--amber-hi);border-radius:14px;padding:11px 16px;font:700 14px var(--sans);width:100%}
+.su-add:hover{background:rgba(255,155,47,.14)}
+/* shuffle show */
+.su-vortex{position:relative;height:250px;margin:4px 0 14px;border-radius:20px;overflow:hidden;transition:height .7s cubic-bezier(.6,0,.2,1),margin .7s,opacity .5s;
+  background:radial-gradient(circle at 50% 50%,rgba(255,140,40,.28),rgba(255,140,40,.05) 45%,transparent 70%)}
+.su-vortex.done{height:0;margin:0;opacity:0}
+.vx-core{position:absolute;left:50%;top:50%;width:120px;height:120px;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;text-align:center;
+  background:radial-gradient(circle at 50% 45%,#3a1a05,#140803 60%,#070302);border:2px solid rgba(255,175,90,.8);box-shadow:0 0 50px rgba(255,130,30,.7),inset 0 0 26px rgba(255,120,20,.5);
+  font:700 15px var(--serif);letter-spacing:.16em;color:#ffe2b4;text-shadow:0 0 10px #ff9b2f}
+.vx-core small{display:block;font:700 9px var(--sans);letter-spacing:.3em;color:#ffc77a;margin-top:4px}
+.vx-ring{position:absolute;left:50%;top:50%;border-radius:50%;border:1px dashed rgba(255,175,90,.35);transform:translate(-50%,-50%);animation:rays 6s linear infinite}
+.flyer{position:fixed;left:-9999px;top:0;z-index:60;pointer-events:none;display:inline-flex;align-items:center;border-radius:999px;padding:8px 15px;font:600 16px var(--sans);color:#fff;white-space:nowrap;
+  background:rgba(40,22,6,.92);border:1px solid rgba(255,175,90,.75);box-shadow:0 0 18px rgba(255,140,40,.55);will-change:transform,left,top}
+.flyer.go{transition:left .55s cubic-bezier(.3,1.2,.4,1),top .55s cubic-bezier(.3,1.2,.4,1),transform .55s,background .4s,border-color .4s,box-shadow .4s}
+.m.ph{visibility:hidden;animation:none}
+.su-col.pulse{animation:colPulse .45s ease}
+@keyframes colPulse{50%{box-shadow:0 0 0 2px var(--c),0 0 40px color-mix(in srgb,var(--c) 55%,transparent),inset 0 0 30px color-mix(in srgb,var(--c) 20%,transparent)}}
+.su-col .cnt{display:inline-block;min-width:18px;font-weight:800;color:var(--c)}
+/* leader step */
+.throne{position:relative;display:flex;align-items:center;gap:12px;min-height:74px;margin:2px 0 12px;padding:10px 14px;border-radius:16px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(60,40,6,.6),rgba(15,9,2,.75));border:1px dashed rgba(245,196,81,.45)}
+.throne.has{border-style:solid;border-color:rgba(245,196,81,.9);box-shadow:0 0 28px rgba(245,196,81,.35),inset 0 0 24px rgba(245,196,81,.15)}
+.throne .cr{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(245,196,81,.12);border:1px dashed rgba(245,196,81,.5)}
+.throne.has .cr{background:radial-gradient(circle at 40% 35%,#fff1c1,#f5c451 55%,#b97f10);border:0;box-shadow:0 0 20px rgba(245,196,81,.8)}
+.throne .cr svg{width:26px;height:26px;fill:rgba(245,196,81,.6)} .throne.has .cr svg{fill:#3a2604}
+.throne.crowned .cr{animation:crownDrop .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes crownDrop{0%{transform:translateY(-60px) rotate(-30deg) scale(.4);opacity:0}100%{transform:none;opacity:1}}
+.throne small{display:block;font:700 9.5px var(--sans);letter-spacing:.32em;color:var(--gold)}
+.throne b{display:block;font:700 22px/1.15 var(--serif);letter-spacing:.03em;background:linear-gradient(180deg,#fff1c1,#f5c451 60%,#d99a1c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.throne em{font-style:normal;font-size:13px;color:#9aa0aa}
+.throne.crowned::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,241,193,.45) 50%,transparent 70%);transform:translateX(-100%);animation:shine 1.1s ease .2s}
+@keyframes shine{to{transform:translateX(100%)}}
+.m.roulette{background:var(--gold)!important;color:#2a1a02!important;border-color:var(--gold)!important;box-shadow:0 0 18px rgba(245,196,81,.8)}
+.dice{border:1px solid rgba(245,196,81,.55);background:rgba(245,196,81,.08);color:var(--gold-hi);border-radius:999px;padding:7px 12px;font:700 12px var(--sans);margin-top:10px}
+.dice:hover{background:rgba(245,196,81,.18)}
+.gold-burst{position:fixed;z-index:61;pointer-events:none}
+.gold-burst i{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--bc);box-shadow:0 0 8px var(--bc);animation:boom .9s cubic-bezier(.1,.8,.3,1) forwards}
+/* session */
+.sess-pill{display:inline-flex;align-items:center;gap:7px}
+.sess-pill .dot{width:8px;height:8px;border-radius:50%;background:#7d818b}
+.sess-pill.live .dot{background:#3fbf86;box-shadow:0 0 8px #3fbf86}.sess-pill.wait .dot{background:#ffd08a;animation:blink 1s infinite}.sess-pill.off .dot{background:#ff5a36}
+@keyframes blink{50%{opacity:.3}}
+#sess{position:fixed;inset:0;z-index:26;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.72);backdrop-filter:blur(5px)}
+#sess[hidden]{display:none}
+.sess-card{width:min(560px,94vw);border-radius:22px;padding:24px;background:linear-gradient(180deg,rgba(14,15,48,.96),rgba(4,4,12,.97));border:1px solid rgba(63,191,134,.5);box-shadow:0 0 60px rgba(63,191,134,.16)}
+.sess-card h3{margin:0 0 6px;font:700 22px var(--serif);color:#fff}
+.sess-card p{margin:0 0 14px;color:#b8bdc7;font-size:14px;line-height:1.5}
+.sess-code{font:700 46px/1 var(--serif);letter-spacing:.3em;color:#fff;text-align:center;margin:8px 0 10px;text-shadow:0 0 20px rgba(63,191,134,.6)}
+.sess-row{display:flex;gap:8px;margin-bottom:10px}
+.sess-row input{flex:1;min-width:0;border-radius:12px;border:1px solid rgba(234,242,253,.2);background:rgba(0,0,0,.45);color:#fff;padding:11px 12px;font:600 14px var(--sans)}
+.sess-row input.code{font:700 20px var(--serif);letter-spacing:.3em;text-transform:uppercase;text-align:center}
+.sess-note{font-size:12px!important;color:#8e939d!important;margin-top:10px!important}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;padding:10px 18px;border-radius:999px;background:rgba(11,12,42,.95);border:1px solid rgba(63,191,134,.6);color:#eef1f6;font-size:14px;box-shadow:0 10px 30px #000;animation:fadeIn .3s}
 /* settings modal */
 #rules{position:fixed;inset:0;z-index:25;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.7);backdrop-filter:blur(5px)}
 #rules[hidden]{display:none}
@@ -457,6 +530,8 @@ button.m:hover{background:color-mix(in srgb,var(--c) 22%,transparent)}
   .control-row{grid-template-columns:1fr;gap:10px;margin-top:46px}
   .turn-chip,.step-box,.turn-pick{justify-self:center}
   .su-cols{grid-template-columns:1fr}
+  .su-grid{grid-template-columns:1fr 1fr}
+  .su-vortex{height:200px}
   .setup-card{padding:20px 18px}
   .spin-btn{width:min(340px,100%);justify-self:center;padding:17px 20px}
   .teams{grid-template-columns:1fr;gap:10px}
@@ -469,6 +544,7 @@ button.m:hover{background:color-mix(in srgb,var(--c) 22%,transparent)}
   .walker{bottom:-12%;width:6%}
 }
 @media (max-width:380px){
+  .su-grid{grid-template-columns:1fr}
   .pill input[type=range]{width:56px}
   .score-row{grid-template-columns:42px 64px 42px}
 }
@@ -529,6 +605,7 @@ button.m:hover{background:color-mix(in srgb,var(--c) 22%,transparent)}
     </div>
     <div class="tools">
       <button class="icon-btn" id="fsBtn" title="Full screen">⛶ Full</button>
+      <button class="icon-btn sess-pill" id="sessBtn" title="Live session: work on the same game from several devices"><span class="dot"></span><span id="sessLbl">Solo</span></button>
       <button class="icon-btn" id="rulesBtn" title="Facilitator rules">⚙ Rules</button>
       <button class="icon-btn" id="resetBtn" title="Start a new game: players, teams, leaders">New game</button>
     </div>
@@ -579,6 +656,9 @@ button.m:hover{background:color-mix(in srgb,var(--c) 22%,transparent)}
 
 <!-- ======================= SETUP SCENE ======================= -->
 <div id="setup" role="dialog" aria-modal="true" aria-labelledby="suTitle" hidden><div class="setup-card" id="setupCard"></div></div>
+
+<!-- ======================= LIVE SESSION ======================= -->
+<div id="sess" role="dialog" aria-modal="true" aria-labelledby="sessTitle" hidden><div class="sess-card" id="sessCard"></div></div>
 
 <!-- ======================= FACILITATOR RULES ======================= -->
 <div id="rules" role="dialog" aria-modal="true" aria-labelledby="rulesTitle" hidden><div class="rules-card">
@@ -647,7 +727,7 @@ try { const s = JSON.parse(localStorage.getItem(STORE) || 'null');
     rules: Object.assign({start:10,balance:true,low:2,gap:8,autoPass:false}, s.rules||{}) });
 } catch(e) {}
 delete state.musicWanted; delete state.spins;   // music is always off until the facilitator presses Play
-function save(){ try{ localStorage.setItem(STORE, JSON.stringify(state)); }catch(e){} }
+function save(){ try{ localStorage.setItem(STORE, JSON.stringify(state)); }catch(e){} if(window.__cwSync) window.__cwSync.stateChanged(); }
 
 /* ================= CLOCK (SVG) ================= */
 const clock = $('#clock');
@@ -944,6 +1024,8 @@ const SFX={
   trouble(){ for(let i=0;i<4;i++){ tone(i%2?660:880,.17,'square',.07,i*.2); } SFX.popup && setTimeout(SFX.popup,760);
     for(let i=0;i<12;i++) SFX.clock(1.15+i*.045*(1-i/16),3200-i*190,.09);
     tone(311,.45,'sawtooth',.07,1.9,293); tone(277,.45,'sawtooth',.07,2.35,262); tone(262,.9,'sawtooth',.08,2.8,200); },
+  whooshSm(){ noise(.22,.12,0,'bandpass',900,3800); },
+  crown(){ [784,987.8,1174.7,1568].forEach((f,i)=>SFX.bell(f,i*.09,1.2,.14)); noise(.5,.06,.05,'highpass',6000); tone(98,.5,'sine',.25,0,196); },
   close(){ noise(.28,.15,0,'bandpass',3600,380); tone(660,.15,'sine',.05,0,330); },
   whoosh(){ noise(1.1,.22,0,'bandpass',300,2600); tone(110,1.2,'sine',.12,0,220); },
   land(){ tone(196,.9,'triangle',.25); tone(294,.7,'sine',.14,.02); noise(.15,.2,0,'lowpass',900); },
@@ -983,7 +1065,9 @@ function renderTeams(){
 }
 const CROWN='<svg viewBox="0 0 24 24"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg>';
 function metaHTML(i){ const t=state.teams[i]; if(!t.members.length) return '';
-  return `${t.leader?CROWN+'<b>'+escapeHtml(t.leader)+'</b> ·':''} ${t.members.length} player${t.members.length>1?'s':''}`; }
+  const n=`${t.members.length} player${t.members.length>1?'s':''}`;
+  return t.leader ? `<span class="plaque" title="Team leader"><span class="cr">${CROWN}</span><span class="lt"><small>LEADER</small><b>${escapeHtml(t.leader)}</b></span><i>· ${n}</i></span>`
+                  : `<span class="plaque"><span class="cr">${CROWN}</span><span class="lt"><small>NO LEADER YET</small></span><i>${n}</i></span>`; }
 function addScore(i,dir){
   const d=dir*state.step; state.teams[i].score=(state.teams[i].score||0)+d;
   const a=teamEls[i], s=a.querySelector('.score'); s.value=state.teams[i].score;
@@ -1015,8 +1099,9 @@ $('#resetBtn').addEventListener('click',()=>{ if(spinning) return; openSetup(); 
 
 /* ================= SETUP SCENE: players → teams → leaders ================= */
 const setupEl=$('#setup'), setupCard=$('#setupCard');
-let draft=null;   // {names:[], teams:[[...],[...],[...]], leaders:['','',''], tnames:[...]}
-function parseNames(txt){ const seen=new Set(); return txt.split(/[\n,;]+/).map(x=>x.trim().replace(/\s+/g,' ')).filter(x=>x && !seen.has(x.toLowerCase()) && seen.add(x.toLowerCase())).slice(0,90); }
+let draft=null;   // {step, names:[], teams:[[],[],[]], leaders:['','',''], tnames:[...], seq}
+const cleanName=x=>String(x||'').trim().replace(/\s+/g,' ').slice(0,30);
+function uniqNames(arr){ const seen=new Set(); return arr.map(cleanName).filter(x=>x && !seen.has(x.toLowerCase()) && seen.add(x.toLowerCase())).slice(0,90); }
 function shuffleDeal(names){
   const a=names.slice(); for(let i=a.length-1;i>0;i--){ const j=randInt(i+1); [a[i],a[j]]=[a[j],a[i]]; }
   const out=[[],[],[]]; const off=randInt(3);           // who gets the extra player is random too
@@ -1024,71 +1109,262 @@ function shuffleDeal(names){
 }
 function stepsHTML(n){ return `<div class="su-steps">${['Players','Teams','Leaders'].map((t,i)=>`<span class="${i+1===n?'on':i+1<n?'done':''}">${i+1} · ${t}</span>`).join('')}</div>`; }
 function topHTML(n){ return `<div class="su-top"><img src="assets/img/skills-bank-logo-light.png" alt="Skills Bank">${stepsHTML(n)}</div>`; }
-function openSetup(){
-  draft={ names:[], teams:[[],[],[]], leaders:['','',''], tnames:state.teams.map((t,i)=>t.name||ERAS[i].name) };
-  setupEl.classList.remove('leaving'); setupEl.hidden=false; stepPlayers();
+function pushSetup(extra){ if(window.__cwSync) window.__cwSync.send('setup',Object.assign({draft},extra||{})); }
+function openSetup(remote){
+  if(!remote){ draft={ step:'players', names: state.teams.flatMap(t=>t.members), teams:[[],[],[]], leaders:['','',''], tnames:state.teams.map((t,i)=>t.name||ERAS[i].name), seq:Date.now() }; pushSetup(); }
+  setupEl.classList.remove('leaving'); setupEl.hidden=false; renderSetup(false);
 }
+function renderSetup(anim){ if(draft.step==='players') stepPlayers(); else if(draft.step==='teams') stepTeams(anim); else stepLeaders(); }
+
+/* ---- step 1: one box per player ---- */
 function stepPlayers(){
-  const prev = state.names || state.teams.flatMap(t=>t.members).join('\n');
+  const focusIdx = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.nb : null;
+  const names = draft.names.length ? draft.names.slice() : [];
+  while(names.length<3) names.push('');
+  if(!names.some(n=>!String(n).trim())) names.push('');
   setupCard.innerHTML=`${topHTML(1)}
     <div class="su-kick">CLOCK WISE · NEW GAME</div><h2 class="su-title" id="suTitle">Who's playing?</h2>
-    <p class="su-sub">Type one name per line (or separate them with commas). The wheel will split everyone into <b style="color:#fff">3 equal teams</b> at random.</p>
-    <textarea class="su-names" id="suNames" placeholder="Ahmed\nSara\nMona\nKarim\n…" spellcheck="false">${escapeHtml(prev)}</textarea>
+    <p class="su-sub">One name in each box. Press <b style="color:#fff">Enter</b> for the next box, or paste a whole list and it splits by itself.</p>
+    <div class="su-grid" id="suGrid">${names.map((n,i)=>`<div class="nb"><span class="no">${i+1}</span><input data-nb="${i}" maxlength="30" value="${escapeHtml(n)}" placeholder="Player name" autocomplete="off" spellcheck="false"><button class="x" type="button" data-x="${i}" aria-label="Remove">×</button></div>`).join('')}</div>
+    <button class="su-add" id="suAdd" type="button">+ Add player</button>
     <div class="su-count" id="suCount"></div>
     <div class="su-actions"><button class="su-ghost" id="suSkip">Skip names</button>
-      <div class="right">${state.setupDone?'<button class="su-ghost" id="suCancel">Cancel</button>':''}<button class="su-btn" id="suSplit">Split into 3 teams</button></div></div>`;
-  const ta=$('#suNames'), cnt=$('#suCount'), btn=$('#suSplit');
-  const upd=()=>{ const n=parseNames(ta.value).length; const base=Math.floor(n/3), extra=n%3;
-    cnt.innerHTML = n ? `<b>${n}</b> player${n>1?'s':''} · teams of ${extra? `${base}–${base+1}` : base}` : 'No names yet'; btn.disabled = n<3; };
-  ta.addEventListener('input',upd); upd(); setTimeout(()=>ta.focus(),80);
-  btn.addEventListener('click',()=>{ draft.names=parseNames(ta.value); state.names=draft.names.join('\n'); draft.teams=shuffleDeal(draft.names); draft.leaders=['','','']; SFX.whoosh(); stepTeams(); });
+      <div class="right">${state.setupDone?'<button class="su-ghost" id="suCancel">Cancel</button>':''}<button class="su-btn" id="suSplit">Shuffle into 3 teams</button></div></div>`;
+  const grid=$('#suGrid');
+  const read=()=>[...grid.querySelectorAll('input')].map(x=>x.value);
+  const commit=(vals,focusAt)=>{ draft.names=vals; stepPlayers(); pushSetupSoon(); if(focusAt!=null){ const f=grid.ownerDocument.querySelector(`#suGrid input[data-nb="${focusAt}"]`); if(f){ f.focus(); f.setSelectionRange(f.value.length,f.value.length); } } };
+  const upd=()=>{ const vals=read(); const low=vals.map(v=>cleanName(v).toLowerCase());
+    grid.querySelectorAll('.nb').forEach((nb,i)=>nb.classList.toggle('dup', !!low[i] && low.indexOf(low[i])!==i));
+    const n=uniqNames(vals).length, base=Math.floor(n/3), extra=n%3, dups=low.filter((v,i)=>v&&low.indexOf(v)!==i).length;
+    $('#suCount').innerHTML = (n ? `<b>${n}</b> player${n>1?'s':''} · teams of ${extra?`${base}–${base+1}`:base}` : 'No names yet') + (dups?` · <span style="color:#ff9c84">${dups} duplicate${dups>1?'s':''} will be skipped</span>`:'');
+    $('#suSplit').disabled = n<3; draft.names=vals; };
+  grid.addEventListener('input',()=>{ upd(); pushSetupSoon(); });
+  grid.addEventListener('keydown',e=>{ const i=+e.target.dataset.nb; if(isNaN(i)) return; const vals=read();
+    if(e.key==='Enter'){ e.preventDefault(); vals.splice(i+1,0,''); commit(vals,i+1); }
+    else if(e.key==='Backspace' && !e.target.value && vals.length>1){ e.preventDefault(); vals.splice(i,1); commit(vals,Math.max(0,i-1)); }
+    else if(e.key==='ArrowDown'){ const f=grid.querySelector(`input[data-nb="${i+1}"]`); if(f){ e.preventDefault(); f.focus(); } }
+    else if(e.key==='ArrowUp'){ const f=grid.querySelector(`input[data-nb="${i-1}"]`); if(f){ e.preventDefault(); f.focus(); } } });
+  grid.addEventListener('paste',e=>{ const i=+e.target.dataset.nb; const t=(e.clipboardData||window.clipboardData).getData('text'); if(isNaN(i)||!/[\n,;\t]/.test(t)) return;
+    e.preventDefault(); const parts=t.split(/[\n,;\t]+/).map(cleanName).filter(Boolean); const vals=read(); vals.splice(i,1,...parts); commit(vals,i+parts.length); SFX.plus(); });
+  grid.addEventListener('click',e=>{ const x=e.target.closest('.x'); if(!x) return; const vals=read(); vals.splice(+x.dataset.x,1); commit(vals,null); SFX.minus(); });
+  $('#suAdd').addEventListener('click',()=>{ const vals=read(); const k=vals.findIndex(v=>!v.trim()); if(k>=0) { commit(vals,k); return; } vals.push(''); commit(vals,vals.length-1); });
+  upd();
+  if(focusIdx!=null){ const f=grid.querySelector(`input[data-nb="${focusIdx}"]`); if(f){ f.focus(); f.setSelectionRange(f.value.length,f.value.length); } }
+  else setTimeout(()=>{ const f=grid.querySelector('input[data-nb="0"]'); if(f && !f.value) f.focus(); },80);
+  $('#suSplit').addEventListener('click',()=>{ const names=uniqNames(read()); if(names.length<3) return;
+    draft.names=names; draft.teams=shuffleDeal(names); draft.leaders=['','','']; draft.step='teams'; draft.seq=Date.now(); pushSetup({anim:true}); stepTeams(true); });
   $('#suSkip').addEventListener('click',()=>{ draft.names=[]; draft.teams=[[],[],[]]; startGame(); });
-  const c=$('#suCancel'); if(c) c.addEventListener('click',closeSetup);
+  const c=$('#suCancel'); if(c) c.addEventListener('click',()=>{ pushSetup({closed:true}); closeSetup(); });
 }
-function colsHTML(mode){
-  return `<div class="su-cols">${ERAS.map((e,i)=>`<div class="su-col" data-era="${e.era}"><div class="era">${e.era.toUpperCase()} · ${['I','II','III'][i]}</div>
+let pushT=null; function pushSetupSoon(){ clearTimeout(pushT); pushT=setTimeout(()=>pushSetup(),500); }
+
+/* ---- step 2: the shuffle show ---- */
+function colsHTML(mode, hidden){
+  return `<div class="su-cols">${ERAS.map((e,i)=>`<div class="su-col" data-era="${e.era}" data-col="${i}"><div class="era">${e.era.toUpperCase()} · ${['I','II','III'][i]}</div>
     <input data-t="${i}" maxlength="24" value="${escapeHtml(draft.tnames[i])}" aria-label="Team ${i+1} name">
-    <div class="n">${draft.teams[i].length} player${draft.teams[i].length===1?'':'s'}</div>
+    ${mode==='lead'?throneHTML(i):''}
+    <div class="n"><span class="cnt">${hidden?0:draft.teams[i].length}</span> player${draft.teams[i].length===1?'':'s'}</div>
     <div class="su-list">${draft.teams[i].map((m,k)=> mode==='lead'
       ? `<button type="button" class="m${draft.leaders[i]===m?' leader':''}" data-t="${i}" data-m="${escapeHtml(m)}">${draft.leaders[i]===m?CROWN:''}${escapeHtml(m)}</button>`
-      : `<span class="m" style="--d:${(k*3+i)*0.06}s">${escapeHtml(m)}</span>`).join('')}</div>
-    ${mode==='lead'?`<div class="lead">${draft.leaders[i]?`Leader: <b>${escapeHtml(draft.leaders[i])}</b>`:'Tap a name to choose the leader'}</div>`:''}</div>`).join('')}</div>`;
+      : `<span class="m${hidden?' ph':''}" data-k="${k}" style="--d:${(k*3+i)*0.05}s">${escapeHtml(m)}</span>`).join('')}</div>
+    ${mode==='lead'&&draft.teams[i].length?`<button class="dice" type="button" data-dice="${i}">🎲 Let fate decide</button>`:''}</div>`).join('')}</div>`;
 }
-function bindNames(){ setupCard.querySelectorAll('.su-col input').forEach(inp=>inp.addEventListener('input',()=>{ draft.tnames[+inp.dataset.t]=inp.value; })); }
-function stepTeams(){
+function bindNames(){ setupCard.querySelectorAll('.su-col > input').forEach(inp=>inp.addEventListener('input',()=>{ draft.tnames[+inp.dataset.t]=inp.value; pushSetupSoon(); })); }
+let showTimers=[];
+function clearShow(){ showTimers.forEach(clearTimeout); showTimers=[]; document.querySelectorAll('.flyer').forEach(f=>f.remove()); cancelAnimationFrame(vxRaf); }
+let vxRaf=0;
+function stepTeams(anim){
+  clearShow();
+  const play = anim && !reduceMotion && draft.names.length>0;
   setupCard.innerHTML=`${topHTML(2)}
-    <div class="su-kick">THE TEAMS ARE IN</div><h2 class="su-title" id="suTitle">Past · Present · Future</h2>
+    <div class="su-kick" id="suKick">${play?'SHUFFLING THE TEAMS…':'THE TEAMS ARE IN'}</div><h2 class="su-title" id="suTitle">Past · Present · Future</h2>
     <p class="su-sub">Random and balanced: team sizes differ by one at most. You can rename the teams here.</p>
-    ${colsHTML('show')}
-    <div class="su-actions"><button class="su-ghost" id="suBack">← Names</button>
+    ${play?'<div class="su-vortex" id="suVortex"><div class="vx-ring" style="width:210px;height:210px"></div><div class="vx-ring" style="width:330px;height:330px;animation-direction:reverse"></div><div class="vx-core">SHUFFLE<small>3 · 2 · 1</small></div></div>':''}
+    ${colsHTML('show', play)}
+    <div class="su-actions"><button class="su-ghost" id="suBack">← Players</button>
       <div class="right"><button class="su-ghost" id="suShuffle">⟳ Reshuffle</button><button class="su-btn" id="suNext">Choose leaders</button></div></div>`;
   bindNames();
-  $('#suBack').addEventListener('click',stepPlayers);
-  $('#suShuffle').addEventListener('click',()=>{ draft.teams=shuffleDeal(draft.names); SFX.whoosh(); stepTeams(); });
-  $('#suNext').addEventListener('click',()=>{ SFX.ui(); stepLeaders(); });
+  $('#suBack').addEventListener('click',()=>{ clearShow(); draft.step='players'; pushSetup(); stepPlayers(); });
+  $('#suShuffle').addEventListener('click',()=>{ draft.teams=shuffleDeal(draft.names); draft.leaders=['','','']; draft.seq=Date.now(); pushSetup({anim:true}); stepTeams(true); });
+  $('#suNext').addEventListener('click',()=>{ clearShow(); SFX.ui(); draft.step='leaders'; pushSetup(); stepLeaders(); });
+  if(play) runShuffleShow();
 }
-function stepLeaders(){
+function runShuffleShow(){
+  const btns=[$('#suBack'),$('#suShuffle'),$('#suNext')]; btns.forEach(b=>b.disabled=true);
+  const vx=$('#suVortex'), r=vx.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
+  // deal order: round robin over the teams, the same on every screen
+  const order=[]; const max=Math.max(...draft.teams.map(t=>t.length));
+  for(let k=0;k<max;k++) for(let t=0;t<3;t++) if(draft.teams[t][k]!=null) order.push([t,k]);
+  const flyers=order.map(([t,k],j)=>{ const f=document.createElement('div'); f.className='flyer'; f.textContent=draft.teams[t][k]; document.body.appendChild(f);
+    return {f,t,k,a:j/order.length*Math.PI*2, w:0,h:0}; });
+  flyers.forEach(o=>{ const b=o.f.getBoundingClientRect(); o.w=b.width; o.h=b.height; });
+  const R=Math.min(r.width*0.42, 150+order.length*2), t0=performance.now();
+  // phase 1: the vortex
+  (function spinIt(now){ const el=(now-t0)/1000, sp=1.2+el*2.4, rad=R*(1-Math.min(.35,el*.12));
+    flyers.forEach((o,i)=>{ if(o.dealt) return; const a=o.a+el*sp; const x=cx+Math.cos(a)*rad*(1+.18*Math.sin(el*3+i)), y=cy+Math.sin(a)*rad*.42;
+      o.f.style.left=(x-o.w/2)+'px'; o.f.style.top=(y-o.h/2)+'px'; o.f.style.transform=`scale(${.82+.25*Math.sin(a)})`; o.f.style.zIndex=Math.sin(a)>0?62:58; });
+    vxRaf=requestAnimationFrame(spinIt); })(t0);
+  let tick=0; const tk=()=>{ SFX.tick({tick:1200+tick*40}); tick++; if(tick<16) showTimers.push(setTimeout(tk, Math.max(45,170-tick*9))); }; tk();
+  // phase 2: deal one by one
+  const gap=Math.max(90,Math.min(260,2800/order.length)), startDeal=1900;
+  flyers.forEach((o,j)=>showTimers.push(setTimeout(()=>{
+    const col=setupCard.querySelector(`.su-col[data-col="${o.t}"]`), ph=col.querySelector(`.m[data-k="${o.k}"]`), b=ph.getBoundingClientRect();
+    o.dealt=true; o.f.classList.add('go'); o.f.style.zIndex=63;
+    const c=getComputedStyle(col).getPropertyValue('--c')||'#fff';
+    o.f.style.left=b.left+'px'; o.f.style.top=b.top+'px'; o.f.style.transform='scale(1)';
+    o.f.style.borderColor=c; o.f.style.boxShadow=`0 0 22px ${c}`;
+    SFX.whooshSm(); 
+    showTimers.push(setTimeout(()=>{ ph.classList.remove('ph'); o.f.remove(); col.classList.remove('pulse'); void col.offsetWidth; col.classList.add('pulse');
+      const cnt=col.querySelector('.cnt'); cnt.textContent=+cnt.textContent+1; SFX.pip(o.t*2+o.k%2, 4);
+      if(j===flyers.length-1){ cancelAnimationFrame(vxRaf); vx.classList.add('done'); $('#suKick').textContent='THE TEAMS ARE IN'; SFX.move(6); btns.forEach(b=>b.disabled=false); }
+    },560));
+  }, startDeal+j*gap)));
+}
+
+/* ---- step 3: crown the leaders ---- */
+function throneHTML(i){ const l=draft.leaders[i];
+  return `<div class="throne${l?' has':''}" data-throne="${i}"><span class="cr">${CROWN}</span><span>${l?`<small>TEAM LEADER</small><b>${escapeHtml(l)}</b>`:`<small>TEAM LEADER</small><em>Tap a name below to crown the leader</em>`}</span></div>`; }
+function stepLeaders(crownedTeam){
   const ready=draft.leaders.every((l,i)=>l||!draft.teams[i].length);
   setupCard.innerHTML=`${topHTML(3)}
-    <div class="su-kick">EVERY TEAM NEEDS A LEADER</div><h2 class="su-title" id="suTitle">Choose your leaders</h2>
-    <p class="su-sub">Each team agrees on its leader. Tap the name to give them the crown.</p>
+    <div class="su-kick">EVERY TEAM NEEDS A LEADER</div><h2 class="su-title" id="suTitle">Crown your leaders</h2>
+    <p class="su-sub">Each team agrees on its leader. Tap the name to crown them, or let fate decide.</p>
     ${colsHTML('lead')}
     <div class="su-actions"><button class="su-ghost" id="suBack">← Teams</button>
-      <div class="right"><span class="su-hint">${ready?'All set!':'Choose a leader for every team'}</span><button class="su-btn" id="suStart" ${ready?'':'disabled'}>Start the game</button></div></div>`;
+      <div class="right"><span class="su-hint">${ready?'All set!':'Crown a leader for every team'}</span><button class="su-btn" id="suStart" ${ready?'':'disabled'}>Start the game</button></div></div>`;
   bindNames();
-  setupCard.querySelectorAll('button.m').forEach(b=>b.addEventListener('click',()=>{ const t=+b.dataset.t; draft.leaders[t]=b.dataset.m; SFX.plus(); stepLeaders(); }));
-  $('#suBack').addEventListener('click',stepTeams);
+  if(crownedTeam!=null) crownFX(crownedTeam);
+  setupCard.querySelectorAll('button.m').forEach(b=>b.addEventListener('click',()=>{ const t=+b.dataset.t; draft.leaders[t]=b.dataset.m; pushSetup({crown:t}); stepLeaders(t); }));
+  setupCard.querySelectorAll('[data-dice]').forEach(b=>b.addEventListener('click',()=>{ const t=+b.dataset.dice; const pick=draft.teams[t][randInt(draft.teams[t].length)];
+    pushSetup({roulette:{t,pick}}); roulette(t,pick); }));
+  $('#suBack').addEventListener('click',()=>{ draft.step='teams'; pushSetup(); stepTeams(false); });
   $('#suStart').addEventListener('click',startGame);
 }
-function closeSetup(){ setupEl.classList.add('leaving'); setTimeout(()=>{ setupEl.hidden=true; setupEl.classList.remove('leaving'); },880); }
-function startGame(){
-  state.teams=state.teams.map((t,i)=>({ name:(draft.tnames[i]||'').trim()||ERAS[i].name, score:state.rules.start, members:draft.teams[i].slice(), leader:draft.leaders[i]||'', spins:0 }));
-  state.active=0; state.setupDone=true; save();
-  teamEls.forEach((a,i)=>{ a.querySelector('.team-name').value=state.teams[i].name; a.querySelector('.score').value=state.teams[i].score; });
-  $('#lastSpin').textContent=''; updateTurn();
+function crownFX(t){
+  const th=setupCard.querySelector(`[data-throne="${t}"]`); if(!th) return;
+  th.classList.add('crowned'); SFX.crown();
+  const r=th.querySelector('.cr').getBoundingClientRect(); const bx=document.createElement('div'); bx.className='gold-burst'; bx.style.left=(r.left+r.width/2)+'px'; bx.style.top=(r.top+r.height/2)+'px';
+  bx.innerHTML=Array.from({length:22},(_,i)=>{ const a=i/22*Math.PI*2, d=50+Math.random()*60; return `<i style="--bx:${Math.cos(a)*d}px;--by:${Math.sin(a)*d}px;--bc:${i%3?'#f5c451':'#fff1c1'};animation-delay:${Math.random()*.15}s"></i>`; }).join('');
+  document.body.appendChild(bx); setTimeout(()=>bx.remove(),1200);
+}
+function roulette(t,pick){
+  const chips=[...setupCard.querySelectorAll(`.su-col[data-col="${t}"] button.m`)]; if(!chips.length) return;
+  const target=chips.findIndex(c=>c.dataset.m===pick); let i=0, steps=chips.length*3+target, delay=60;
+  setupCard.querySelectorAll('button').forEach(b=>b.disabled=true);
+  const go=()=>{ chips.forEach(c=>c.classList.remove('roulette')); chips[i%chips.length].classList.add('roulette'); SFX.tick({tick:900+(i%chips.length)*120});
+    if(i>=steps){ setTimeout(()=>{ draft.leaders[t]=pick; stepLeaders(t); },350); return; }
+    i++; delay=Math.min(320,delay*1.12); setTimeout(go,delay); };
+  go();
+}
+function closeSetup(){ clearShow(); setupEl.classList.add('leaving'); setTimeout(()=>{ setupEl.hidden=true; setupEl.classList.remove('leaving'); },880); }
+function startGame(remote){
+  if(remote!==true){
+    state.teams=state.teams.map((t,i)=>({ name:(draft.tnames[i]||'').trim()||ERAS[i].name, score:state.rules.start, members:draft.teams[i].slice(), leader:draft.leaders[i]||'', spins:0 }));
+    state.active=0; state.setupDone=true; state.last=''; save();
+    pushSetup({closed:true, started:true});
+  }
+  refreshAll();
   ensureAC(); SFX.reveal(); setTimeout(SFX.boom,250);
   closeSetup(); cw.classList.remove('impact'); void cw.offsetWidth; cw.classList.add('impact');
 }
+/* repaint everything from state (used after start and after a remote update) */
+function refreshAll(){
+  teamEls.forEach((a,i)=>{ const n=a.querySelector('.team-name'), sc=a.querySelector('.score');
+    if(document.activeElement!==n) n.value=state.teams[i].name; if(document.activeElement!==sc) sc.value=state.teams[i].score; });
+  $('#lastSpin').innerHTML=state.last||''; updateStepLabels(); updateTurn();
+}
+
+/* ================= LIVE SESSION (ntfy.sh relay) =================
+   Several devices on the same link share one game: state, the setup scene, spins and results.
+   The relay is public: codes are not secret, don't type confidential information. */
+const SYNC=(()=>{
+  const q=new URLSearchParams(location.search), rq=q.get('relay')||'';
+  const RELAY=(/^https?:\/\/\S+$/i.test(rq)?rq:'https://ntfy.sh').replace(/\/+$/,'');
+  const PREFIX='skbclockwise-', CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const me=Math.random().toString(36).slice(2,10);
+  let code='', es=null, lastId=null, seen=new Set(), status='solo', applying=false, stateAt=0, setupAt=0, pollT=0, nonce=0, lastEvt=0, stT=null;
+  const outbox=[]; let flushing=false;
+  const topic=()=>PREFIX+code.toLowerCase();
+  const newCode=()=>Array.from({length:5},()=>CH[randInt(CH.length)]).join('');
+  const link=()=>{ const u=new URL(location.href); u.search=''; u.searchParams.set('session',code); if(rq) u.searchParams.set('relay',rq); return u.toString(); };
+  function setStatus(s){ status=s; const b=$('#sessBtn'); b.classList.remove('live','wait','off'); if(s!=='solo') b.classList.add(s);
+    $('#sessLbl').textContent = s==='solo'?'Solo': s==='live'?`Live · ${code}` : s==='wait'?`Connecting · ${code}`:`Offline · ${code}`; if(!$('#sess').hidden) panel(); }
+  function snapshot(){ return { teams:state.teams, active:state.active, step:state.step, rules:state.rules, setupDone:state.setupDone, last:state.last||'' }; }
+  function send(type,data){ if(!code) return; outbox.push({type,data,from:me,at:Date.now(),v:1,game:'clockwise'}); flush(); }
+  async function flush(){ if(flushing) return; flushing=true;
+    while(outbox.length){ const m=outbox[0];
+      try{ const r=await fetch(RELAY+'/'+topic(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(m)}); if(!r.ok){ const e=Error('HTTP '+r.status); e.status=r.status; throw e; } outbox.shift(); m.tries=0; if(status!=='live') setStatus('live'); }
+      catch(e){ m.tries=(m.tries||0)+1; setStatus('off'); if(m.tries>=8){ outbox.shift(); continue; } await new Promise(r=>setTimeout(r, e&&e.status===429?12000:Math.min(1200*m.tries,8000))); } }
+    flushing=false; }
+  function stateChanged(){ if(!code||applying) return; clearTimeout(stT); stT=setTimeout(()=>send('state',snapshot()),300); }
+  function handle(raw, live){
+    let ev; try{ ev=JSON.parse(raw); }catch(e){ return; } if(!ev||ev.event!=='message') return;
+    if(seen.has(ev.id)) return; seen.add(ev.id); lastId=ev.id; lastEvt=Date.now();
+    let m; try{ m=JSON.parse(ev.message); }catch(e){ return; } if(!m||m.game!=='clockwise'||m.v!==1) return;
+    if(m.from===me) return;
+    if(m.type==='state'){ if(m.at<=stateAt) return; stateAt=m.at; applying=true;
+      Object.assign(state,{ teams:m.data.teams, active:m.data.active, step:m.data.step, rules:Object.assign(state.rules,m.data.rules), setupDone:m.data.setupDone, last:m.data.last });
+      try{ localStorage.setItem(STORE, JSON.stringify(state)); }catch(e){} refreshAll(); applying=false; return; }
+    if(m.type==='setup'){ if(m.at<=setupAt) return; setupAt=m.at;
+      if(m.data.closed){ if(!setupEl.hidden){ if(m.data.started) startGame(true); else closeSetup(); } return; }
+      draft=m.data.draft; setupEl.classList.remove('leaving'); setupEl.hidden=false;
+      if(m.data.roulette && live){ if(draft.step!=='leaders'){ draft.step='leaders'; } stepLeaders(); roulette(m.data.roulette.t,m.data.roulette.pick); return; }
+      if(draft.step==='players' && setupCard.querySelector('#suGrid') && document.activeElement && document.activeElement.dataset && document.activeElement.dataset.nb!=null && live){ stepPlayers(); return; }
+      if(draft.step==='leaders') stepLeaders(live&&m.data.crown!=null?m.data.crown:undefined); else renderSetup(live && !!m.data.anim); return; }
+    if(!live) return;                                   // spins and results are only played live, never on replay
+    if(m.type==='spin'){ if(Date.now()-m.at>15000) return; runSpin(m.data); return; }
+    if(m.type==='close'){ closeResult(true); return; }
+    if(m.type==='apply'){ /* score already arrives with the next state */ return; }
+  }
+  async function poll(n){ try{ const r=await fetch(RELAY+'/'+topic()+'/json?poll=1&since='+(lastId?encodeURIComponent(lastId):'all')); if(!r.ok) throw Error('HTTP '+r.status);
+      const t=await r.text(); if(n!==nonce) return; t.split('\n').forEach(l=>{ if(l.trim()) handle(l, pollLive); }); pollLive=true; if(status!=='live') setStatus('live'); }
+    catch(e){ if(n===nonce) setStatus('off'); } }
+  let pollLive=false;
+  function connect(){ const n=++nonce; try{ if(es) es.close(); }catch(e){} es=null; clearInterval(pollT); setStatus('wait');
+    pollLive=false;
+    poll(n).then(()=>{ if(n!==nonce) return;                 // first: replay history silently, then go live
+      try{ es=new EventSource(RELAY+'/'+topic()+'/sse?since='+(lastId?encodeURIComponent(lastId):'all')); }catch(e){ es=null; }
+      if(es){ es.onopen=()=>{ if(n===nonce) setStatus('live'); };
+        es.onmessage=e=>{ if(n===nonce) handle(e.data,true); };
+        es.addEventListener('keepalive',()=>{ lastEvt=Date.now(); }); es.addEventListener('open',()=>{ lastEvt=Date.now(); if(n===nonce) setStatus('live'); });
+        es.onerror=()=>{ if(n!==nonce) return; setStatus('off'); }; }
+      pollT=setInterval(()=>{ if(n!==nonce) return; if(es && es.readyState===1 && Date.now()-lastEvt<80000) return; poll(n); },6000);
+    }); }
+  function start(c, fresh){ code=c; seen=new Set(); lastId=null; stateAt=0; setupAt=0;
+    const u=new URL(location.href); u.searchParams.set('session',code); history.replaceState(null,'',u.toString());
+    connect();
+    if(fresh){ send('state',snapshot()); if(!setupEl.hidden && draft) pushSetup(); } }
+  function leave(){ nonce++; try{ if(es) es.close(); }catch(e){} es=null; clearInterval(pollT); code=''; const u=new URL(location.href); u.searchParams.delete('session'); history.replaceState(null,'',u.toString()); setStatus('solo'); }
+  function toast(t){ const d=document.createElement('div'); d.className='toast'; d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),2400); }
+  function panel(){ const c=$('#sessCard');
+    if(!code){ c.innerHTML=`<h3 id="sessTitle">Live session</h3><p>Open the same game on several devices (laptop, projector, a co-facilitator's phone). Everything stays in sync: players, teams, leaders, scores and every spin.</p>
+      <button class="su-btn" id="sCreate" style="width:100%">Create a live session</button>
+      <p style="margin:16px 0 8px;text-align:center;color:#8e939d">or join one</p>
+      <div class="sess-row"><input class="code" id="sCode" maxlength="40" placeholder="CODE" autocomplete="off"><button class="su-ghost" id="sJoin">Join</button></div>
+      <p class="sess-note">Sync uses the public ntfy.sh relay: no account, but the code is not a password. Don't type confidential information. Needs internet; without it the game still works on this device.</p>
+      <div class="su-actions"><span></span><div class="right"><button class="su-ghost" id="sClose">Close</button></div></div>`;
+      $('#sCreate').addEventListener('click',()=>{ start(newCode(),true); toast('Live session created'); panel(); });
+      const join=()=>{ let v=$('#sCode').value.trim(); const mm=v.match(/[?&]session=([A-Za-z0-9]{5})/); if(mm) v=mm[1]; v=v.toUpperCase().replace(/[^A-Z0-9]/g,'');
+        if(v.length!==5){ $('#sCode').style.borderColor='#ff5a36'; return; } start(v,false); toast('Joined '+v); panel(); };
+      $('#sJoin').addEventListener('click',join); $('#sCode').addEventListener('keydown',e=>{ if(e.key==='Enter') join(); });
+    } else {
+      c.innerHTML=`<h3 id="sessTitle">Live session</h3><p>Share this link or code. Anyone who opens it sees and controls the same game.</p>
+      <div class="sess-code">${code}</div>
+      <div class="sess-row"><input id="sLink" readonly value="${escapeHtml(link())}"><button class="su-ghost" id="sCopy">Copy link</button></div>
+      <p style="text-align:center;margin:6px 0 0">Status: <b style="color:${status==='live'?'#3fbf86':status==='wait'?'#ffd08a':'#ff5a36'}">${status==='live'?'Live':status==='wait'?'Connecting…':'Offline, retrying'}</b></p>
+      <p class="sess-note">Public relay (ntfy.sh): the code is not a password. Don't type confidential information.</p>
+      <div class="su-actions"><button class="su-ghost" id="sLeave">Leave session</button><div class="right"><button class="su-btn" id="sClose">Done</button></div></div>`;
+      $('#sCopy').addEventListener('click',async()=>{ try{ await navigator.clipboard.writeText(link()); toast('Link copied'); }catch(e){ $('#sLink').select(); document.execCommand&&document.execCommand('copy'); toast('Link copied'); } });
+      $('#sLeave').addEventListener('click',()=>{ leave(); toast('You left the session'); panel(); });
+    }
+    $('#sClose').addEventListener('click',()=>{ $('#sess').hidden=true; });
+  }
+  $('#sessBtn').addEventListener('click',()=>{ $('#sess').hidden=false; panel(); });
+  $('#sess').addEventListener('click',e=>{ if(e.target.id==='sess') $('#sess').hidden=true; });
+  const qc=(q.get('session')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  return { send, stateChanged, start, leave, boot(){ if(qc.length===5) start(qc,false); }, get code(){ return code; }, get status(){ return status; } };
+})();
+window.__cwSync=SYNC;
 
 /* ================= FACILITATOR RULES ================= */
 const rulesEl=$('#rules');
@@ -1122,7 +1398,7 @@ const MODES=[
   {id:'vortex',  name:'Vortex',        c1:'170,122,255', c2:'60,215,255',  osc:'sine',     base:95,  range:360, tick:1800, fl:.12},
 ];
 let lastMode=-1;
-function pickMode(){ let i; do{ i=randInt(MODES.length); }while(i===lastMode); lastMode=i; return MODES[i]; }
+function pickModeIdx(){ let i; do{ i=randInt(MODES.length); }while(i===lastMode); return i; }
 
 function engineStart(m){
   if(!ac||!state.sfxOn) return null;
@@ -1247,21 +1523,29 @@ function chooseSector(ti){
   return randInt(SECTORS.length);
 }
 function spin(forced){
-  if(spinning || !$('#result').hidden || !$('#setup').hidden || !$('#rules').hidden) return;
-  ensureAC();
+  if(spinning || !$('#result').hidden || !$('#setup').hidden || !$('#rules').hidden || !$('#sess').hidden) return;
+  let idx = chooseSector(state.active);
+  if(forced!=null){ const k=SECTORS.findIndex(s=>s.key===String(forced)||s.type===forced); if(k>=0) idx=k; }
+  const p={ idx, team:state.active, mode:pickModeIdx(), jitter:(Math.random()-.5)*SEG*.7, turns: reduceMotion?2:5+randInt(2), dur: reduceMotion?1600:4300+Math.random()*900 };
+  if(window.__cwSync) window.__cwSync.send('spin',p);      // every screen in the session plays the same spin
+  state.teams[state.active].spins = (state.teams[state.active].spins||0) + 1;
+  runSpin(p); save();
+}
+function runSpin(p){
+  if(spinning) return;
+  ensureAC(); clearShow && clearShow();
+  if(!$('#result').hidden) closeResult(true);
+  state.active=p.team; updateTurn();
   spinning=true; $('#spinBtn').disabled=true; $('#hubBtn').disabled=true;
   sectorEls.forEach(s=>s.classList.remove('won','hot'));
-  let idx = chooseSector(state.active);
-  state.teams[state.active].spins = (state.teams[state.active].spins||0) + 1; save();
-  if(forced!=null){ const k=SECTORS.findIndex(s=>s.key===String(forced)||s.type===forced); if(k>=0) idx=k; }
-  const mode=pickMode();
+  const idx=p.idx; lastMode=p.mode; const mode=MODES[p.mode];
   cw.style.setProperty('--mc',mode.c1); cw.classList.remove('impact'); cw.classList.add('is-spinning'); document.body.classList.add('spinning'); cw.dataset.mode=mode.id;
   const bn=$('#spinBanner'); bn.textContent=mode.name; bn.classList.remove('show'); void bn.offsetWidth; bn.classList.add('show');
-  const jitter=(Math.random()-.5)*SEG*.7;
+  const jitter=p.jitter;
   const cur=((angle%360)+360)%360;
   const delta=((ctr(idx)+jitter-cur)%360+360)%360;
-  const turns = reduceMotion?2:5+randInt(2);
-  const start=angle, end=angle+turns*360+delta, dur=reduceMotion?1600:4300+Math.random()*900;
+  const turns = p.turns;
+  const start=angle, end=angle+turns*360+delta, dur=p.dur;
   const t0=performance.now(); let lastSec=Math.floor((start-OFF+SEG/2)/SEG), prev=start, vmax=1;
   SFX.charge(); SFX.whoosh();
   const engine=engineStart(mode);
@@ -1352,7 +1636,8 @@ function showResult(s){
       <div class="res-card"><div class="card3d"><div class="face front"><img src="assets/img/popup-card.jpg" alt="Popup card"></div>${cardBack}</div></div>${burst(['#ff5a36','#ffb21a','#fff','#ff8c3a'],44,270)}`;
     apply=`<button class="res-apply" data-dir="-1">−${state.step} time points from ${escapeHtml(team)}</button>`;
   }
-  panel.innerHTML=`<div class="res-rays"></div><p class="res-team">Turn · <b>${escapeHtml(team)}</b></p>${body}
+  const ldr=state.teams[state.active].leader;
+  panel.innerHTML=`<div class="res-rays"></div><p class="res-team">Turn · <b>${escapeHtml(team)}</b>${ldr?` · <span style="color:var(--gold)">♛ ${escapeHtml(ldr)}</span>`:''}</p>${body}
     <h2 class="res-title" id="resTitle">${T.title}</h2><p class="res-sub">${T.sub}</p>${apply}<button class="res-ok" id="resOk">Continue</button>`;
   lastFocus=document.activeElement; resEl.hidden=false;
   $('#announce').textContent=`${team}: ${T.title}`;
@@ -1365,13 +1650,14 @@ function showResult(s){
   else if(kind==='resilience'){ SFX.opportunity(); setTimeout(SFX.flip,300); }
   else { SFX.trouble(); setTimeout(SFX.flip,300); }
   const label = s.n ? `<b>${s.roman}</b> · ${T.tag} · ${s.n} move${s.n>1?'s':''}` : ({resilience:'<b>Resilience</b> · opportunity',popup:'<b>Popup</b> · time lost',roleplay:'<b>Role Play</b> · act it out'}[kind]);
-  $('#lastSpin').innerHTML=`Last spin · ${escapeHtml(team)} · ${label}`;
+  state.last=`Last spin · ${escapeHtml(team)} · ${label}`; $('#lastSpin').innerHTML=state.last;
 }
-function closeResult(){
+function closeResult(remote){
   if(resEl.hidden) return;
+  if(remote!==true && window.__cwSync) window.__cwSync.send('close',{});
   resEl.hidden=true; resEl.classList.remove('alarm'); spinning=false; $('#spinBtn').disabled=false; $('#hubBtn').disabled=false;
-  if(state.rules.autoPass) state.active=(state.active+1)%3;
-  updateTurn(); save(); SFX.close();
+  if(remote!==true && state.rules.autoPass) state.active=(state.active+1)%3;
+  updateTurn(); if(remote!==true) save(); SFX.close();
   (lastFocus&&lastFocus.focus) ? lastFocus.focus({preventScroll:true}) : null;
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -1388,8 +1674,10 @@ buildClock(); buildLand(); buildShards(); renderTeams(); setHand(angle);
 resizeFx(); addEventListener('resize',resizeFx); requestAnimationFrame(tickFx);
 updateMusicUI();
 // facilitator / test hook: ClockWise.spin('R' | 'P' | 1..6)
-window.ClockWise={spin, state, closeResult, setActive, chooseSector, openSetup};
-if(!state.setupDone) openSetup();
+window.ClockWise={spin, state, closeResult, setActive, chooseSector, openSetup, sync:SYNC};
+$('#lastSpin').innerHTML=state.last||'';
+SYNC.boot();
+if(!state.setupDone && !SYNC.code) openSetup();
 })();
 </script>
 </body>
