@@ -14,12 +14,29 @@ Tip: press **⛶ Full** for full-screen on a projector.
 
 ## How to play
 
-1. Edit the three team names (tap the name to type).
-2. The team marked **Your turn** spins. Click **Spin the clock**, the glowing **NOW** hub, or press **Space**.
-3. The clock hand lands on one of 9 equal sectors:
+### 1 · New game scene
+When the page opens (or when you press **New game**), a setup scene appears:
 
-**Opening round:** the first 3 spins after a reset (one per team) always land on a move (I–VI). After that, all 9 sectors are random.
+1. **Players:** type everyone's name, one per line (or separated by commas).
+2. **Teams:** the wheel splits the names at random into 3 teams of equal size (when the number isn't divisible by 3, teams differ by one player at most). Press **Reshuffle** for a new split, and rename the teams if you like.
+3. **Leaders:** each team chooses its leader. Tap a name to give it the crown.
+4. **Start the game:** every team starts with the starting points (default 10). You can also **Skip names** and play with the team names only.
 
+### 2 · Spinning
+- Choose the team under **Spin for** (Past / Present / Future), or press **Set turn** on a team card. The turn does **not** move on by itself, so the facilitator can spin for the same team several times. (You can switch automatic turns back on in ⚙ Rules.)
+- Click **Spin the clock**, the glowing **NOW** hub, or press **Space**.
+
+### 3 · Facilitator rules (⚙ Rules)
+What the wheel lands on follows these rules, in this order:
+
+1. **First spin of each team:** always a move (I, II, IV, V or VI). Never 3 and never a card.
+2. **Rescue:** a team with **2 points or fewer** always lands on **Resilience**.
+3. **Catch-up:** a team that leads the next best team by **more than 8 points** always lands on **Popup**.
+4. Otherwise the spin is fair and random over all 9 sectors.
+
+The rescue limit, the catch-up gap, the starting points, balancing on/off and automatic turns can be changed in **⚙ Rules**.
+
+### 4 · Results
 Every result has its own popup, animation and sound:
 
 | Result | Popup identity | What happens |
@@ -36,21 +53,19 @@ Every result has its own popup, animation and sound:
 
 On the Resilience, Role Play and Popup popups, an optional **+N / −N time points** button applies the current step to the team that spun.
 
-4. Press **Continue** (or Enter / Esc). The turn passes to the next team automatically.
-   Use **Set turn** on any team card to change whose turn it is.
+Press **Continue** (or Enter / Esc) to close the result. The facilitator then chooses the next team.
 
 ### Scoring
 
 - Type a score directly into a team's score box (negative numbers are allowed).
 - Or use the **−N / +N** buttons. Set the step value with the **Step** box or the 1 / 5 / 10 chips.
-- **Reset** (tap twice to confirm) sets all scores back to 0.
-- Names, scores, step and audio settings are saved in this browser (localStorage).
+- **New game** opens the setup scene. Scores reset to the starting points only when you press **Start the game**.
+- Names, teams, leaders, scores, rules and audio settings are saved in this browser (localStorage).
 
 ### Sound
 
-- **Music** plays an original ambient loop (`assets/audio/clockwise-ambient.mp3`). Browsers block autoplay,
-  so the music starts on your first interaction (for example, the first spin). Use the Music button to play or pause it,
-  and the slider next to it to set the volume.
+- **Music** (an original ambient loop, `assets/audio/clockwise-ambient.mp3`) is **off by default**. Press the Music button to play or pause it,
+  and use the slider next to it to set the volume.
 - **Spin effects change every spin.** Each spin picks one of five styles (Time Warp, Shatter Storm, Overcharge,
   Inferno, Vortex), never the same twice in a row. Each has its own colour, particle effects and engine sound
   that speeds up and slows down with the hand, plus an impact shockwave and screen flash when it lands.
